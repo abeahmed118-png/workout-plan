@@ -2,7 +2,7 @@
 window.EX = [
   /* ===================== WARM-UP ===================== */
   {
-    id: 'foam-roll', anim: 'foam-roll', name: 'Foam roll: hip flexors and quads', tag: 'Prep the tissue before you move',
+    id: 'foam-roll', anim: 'foam-roll', name: 'Foam roll: hip flexors and quads', tag: 'Prep the tissue before you move', verb: 'Roll',
     target: 'the front of your thigh',
     equip: 'Foam roller', rest: 0,
     why: 'Years of sitting leave the front of the hip short and stiff. Rolling first makes the stretches and hip-drive work that follow easier to get into.',
@@ -398,7 +398,7 @@ window.EX = [
     feel: ['A strong effort in the inner thigh of the top leg, plus your obliques.', 'Stop immediately if you feel a sharp pinch in the groin.'],
     avoid: ['Letting the hips sag.', 'Rotating the torso toward the floor or ceiling.', 'Jumping straight to the long lever.', 'Training through sharp groin pain.'],
     easier: 'Short lever, and keep the bottom leg down.',
-    harder: 'Long lever with the bottom leg lifted, and hold for 25 to 30 seconds.'
+    harder: 'Long lever with the bottom leg lifted. After that, rest a dumbbell on your top hip, which is the weighted version in Kaylee Weaver\'s set.'
   },
   {
     id: 'pallof-press', anim: 'pallof-press', name: 'Band Pallof press', tag: 'Anti-rotation core strength',
@@ -674,6 +674,234 @@ window.EX = [
     avoid: ['Leaning back to get the knee higher.', 'The standing hip sagging out to the side.', 'Rushing the reps.', 'Letting your toes drop so the band slips off.'],
     easier: 'Drop the band and keep a hand on the wall.',
     harder: 'Hold each lift for 5 seconds.'
+  },
+
+  /* ===================== DRILLS FROM HIS COACHES ===================== */
+  {
+    id: 'straddle-reach-rotate', anim: 'straddle-reach-rotate', name: 'Straddle reach and rotate', tag: 'Make room in the hip, then rotate',
+    target: 'your inner thigh and deep in the hip',
+    equip: 'Floor', rest: 0, verb: 'Reach and rotate', from: 'Don Zerio (@plyogolfpt)',
+    setNotes: ['Round 1: lean back a little on your hands.', 'Round 2: hands off the floor, sitting tall.'],
+    why: 'A hip drill Don Zerio teaches. Reaching the leg long first makes a little room in the joint, so the rotation that follows comes from the hip itself. He calls it dislocating the hip, which is a figure of speech. You are only reaching, and nothing should clunk or hurt.',
+    setup: [
+      'Sit on the floor with your legs spread wide in a straddle.',
+      'For round 1, lean back a little on your hands.',
+      'On the working leg, pull your toes up toward your shin and keep the knee straight.'
+    ],
+    steps: [
+      'Reach through the heel as if you are trying to make the leg longer. Keep the back of the leg tight.',
+      'Hold that reach and slowly turn the whole leg inward from the hip.',
+      'Keep reaching and turn it outward. Go back and forth for 30 seconds.',
+      'Switch legs and do the same for 30 seconds.',
+      'Round 2: take your hands off the floor and sit tall, which changes the tilt of your pelvis. Repeat on both legs.'
+    ],
+    feel: ['A pull along the inner thigh and behind the knee as you reach.', 'The turning happening deep in the hip, with your kneecap and toes moving together.'],
+    avoid: ['Letting the knee bend as you rotate.', 'Losing the reach, so that only the foot waggles.', 'Rounding your lower back to sit up in round 2. Sit on a cushion if you need to.', 'Chasing a pop or a crack. It can happen, but it is not the goal.'],
+    easier: 'Sit on a cushion and narrow the straddle.',
+    harder: 'Pause for 2 seconds at each end of the turn.'
+  },
+  {
+    id: 'prone-hip-ir', anim: 'prone-hip-ir', name: 'Prone internal hip rotations', tag: 'Inward rotation, held',
+    target: 'deep in the side of your hip',
+    equip: 'Floor', rest: 0, from: 'Dr. Mat Frankel',
+    why: 'The first of three drills Dr. Mat Frankel uses for knees that drift inward. Turning the thigh inward under your own power and holding it trains the hip to control rotation, which is what keeps the knee tracking when you cut or land.',
+    setup: [
+      'Lie face down with your forehead on your hands and your knees about hip width apart.',
+      'Bend one knee to 90 degrees so the shin points at the ceiling.'
+    ],
+    steps: [
+      'Keep both hip bones on the floor and let the foot of the bent leg fall outward, away from your other leg.',
+      'At the end of the range, use your hip to pull it a little further.',
+      'Hold for 5 seconds.',
+      'Bring the shin back to vertical. Do 10, then switch legs.'
+    ],
+    feel: ['Effort deep in the side and back of the working hip.', 'Sometimes a stretch across the front of that hip as well.'],
+    avoid: ['The hip of the working leg lifting off the floor.', 'The knee sliding out to the side.', 'Dropping the foot with momentum.', 'Arching your lower back.'],
+    easier: 'Hold for 2 seconds.',
+    harder: 'Work up to 15 reps per side.'
+  },
+  {
+    id: 'side-plank-leg-raise', anim: 'side-plank-leg-raise', name: 'Kneeling side plank with leg raises', tag: 'Side glutes and trunk together',
+    target: 'the side of your top hip and the side of your trunk',
+    equip: 'Floor, plus a mini band for the harder version', rest: 0, from: 'Dr. Mat Frankel',
+    why: 'The second drill in Dr. Mat Frankel\'s knee-control set. The bottom side holds you up while the top hip lifts the leg, so the side glutes on both sides work at once. Those are the muscles that stop a knee collapsing inward.',
+    setup: [
+      'Lie on your side with your elbow under your shoulder.',
+      'Bend the bottom knee to 90 degrees. Keep the top leg straight and in line with your body.',
+      'Lift your hips so your body is straight from shoulder to bottom knee.'
+    ],
+    steps: [
+      'Keep the hips high and raise the top leg to hip height or a little above.',
+      'Point the toes forward, not up at the ceiling.',
+      'Lower the leg slowly without letting it rest.',
+      'Do 8, then switch sides.'
+    ],
+    feel: ['A burn in the side of the top hip.', 'The side of your trunk and the bottom hip holding you up.'],
+    avoid: ['Hips sagging or drifting backward.', 'Toes turning up, which lets the front of the hip take over.', 'Swinging the leg in front of your body.', 'Shrugging into the supporting shoulder.'],
+    easier: 'Lie on your side with your hips down and do the leg raises alone.',
+    harder: 'Put a mini band above your knees, or work up to 12 reps.'
+  },
+  {
+    id: 'monster-walk', anim: 'monster-walk', name: 'Banded monster walks', tag: 'Quick diagonal steps for the side glutes',
+    target: 'your outer glutes',
+    equip: 'Mini band', rest: 0, verb: 'Walk', sides: ['Walk forward', 'Walk backward'], from: 'Dr. Mat Frankel',
+    why: 'The third drill in Dr. Mat Frankel\'s set: quick diagonal steps against a band. Research on band walks finds they work the side and rear glutes well, most of all with the band low on the legs and the knees bent.',
+    setup: [
+      'Put a mini band around your ankles. Above the knees is easier.',
+      'Stand with feet hip width and toes forward, then sit into a quarter squat with your chest up.',
+      'Clear room for a few steps. In a small room, take a few steps forward and a few back.'
+    ],
+    steps: [
+      'Step one foot forward and out on a diagonal.',
+      'Step the other foot forward and out the other way. Your feet never come together.',
+      'Keep the steps quick but controlled, and stay low.',
+      'Walk forward for 60 seconds, then backward for 60 seconds.'
+    ],
+    feel: ['A burn in the outer glutes on both sides.', 'Your knees staying over your feet the whole time.'],
+    avoid: ['Knees caving inward.', 'Standing up between steps.', 'Feet coming together so the band goes slack.', 'Rocking your trunk from side to side.'],
+    easier: 'Move the band above your knees, or go for 30 seconds each way.',
+    harder: 'Put the band around the front of your feet.'
+  },
+  {
+    id: 'transverse-lunge', anim: 'transverse-lunge', name: 'Transverse lateral lunge', tag: 'Open the hip and sit into it',
+    target: 'the glute and inner thigh of the leg you step onto',
+    equip: 'Kettlebell or dumbbell', rest: 75, from: 'Kaylee Weaver (@kaylee_runlifts)',
+    why: 'From Kaylee Weaver\'s hip strength set. Stepping back and out while the hip turns open is the same shape as a pivot or the first step of a crossover, so it builds strength where a centre changes direction.',
+    setup: [
+      'Hold a kettlebell or dumbbell at your chest.',
+      'Stand tall with your feet under your hips. Clear space behind and beside you.'
+    ],
+    steps: [
+      'Keep one foot planted with its toes forward. Step the other foot back and out to the side, turning that foot and your hips to face where you stepped.',
+      'Sit back into the hip of the leg you stepped with. The planted leg stays long.',
+      'Keep your chest up and the bent knee over its toes.',
+      'Push off that foot and return to the start. Do all your reps on one side, then switch.'
+    ],
+    feel: ['The glute and inner thigh of the leg you step onto.', 'A stretch along the inner thigh of the planted leg.'],
+    avoid: ['The bent knee caving inward.', 'Twisting through the knee of the planted leg. The hips do the turning.', 'Folding forward at the waist.', 'Stepping so far that you cannot push back in one move.'],
+    easier: 'Use no weight and take a smaller step.',
+    harder: 'Use a heavier weight, or pause for 2 seconds at the bottom.'
+  },
+  {
+    id: 'side-lunge-rnt', anim: 'side-lunge-rnt', name: 'Side lunge hold with band', tag: 'Hold the knee out against a pull',
+    target: 'the outer glute and quad of your bent leg',
+    equip: 'Long band, anchor at knee height', rest: 45, from: 'Kaylee Weaver (@kaylee_runlifts)',
+    why: 'From Kaylee Weaver\'s set, where it is a side lunge isometric with reactive neuromuscular training. The band pulls your knee inward on purpose and your hip has to answer by holding it out. That is the knee control a low, wide stance needs.',
+    setup: [
+      'Anchor a long band at knee height to something sturdy.',
+      'Stand side-on to the anchor. Loop the band around the knee farther from the anchor, so it pulls that knee in toward your other leg.',
+      'Step that leg out to the side until the band is tight.'
+    ],
+    steps: [
+      'Sink into a side lunge on the banded leg: hips back, chest up, other leg straight.',
+      'Hold the bottom. The band tries to drag your knee inward. Keep it over your toes.',
+      'Hold for the time shown, then stand up and switch sides.'
+    ],
+    feel: ['The outer glute of the bent leg working to hold the knee out.', 'The quad of that leg holding you low.'],
+    avoid: ['Letting the knee drift inward with the band.', 'The heel of the bent leg lifting.', 'Folding your chest onto your thigh.', 'A band so strong you cannot hold a good position.'],
+    easier: 'Hold a higher, shallower lunge or use a lighter band.',
+    harder: 'Stand farther from the anchor, or hold a kettlebell at your chest.'
+  },
+  {
+    id: 'slider-side-lunge', anim: 'slider-side-lunge', name: 'Slider side lunge with band', tag: 'Inner thigh strength through a long range',
+    target: 'the inner thigh of your sliding leg and the glute of your standing leg',
+    equip: 'Slider or towel, long band, low anchor', rest: 75, from: 'Kaylee Weaver (@kaylee_runlifts)',
+    why: 'From Kaylee Weaver\'s set. The slide lengthens the inner thigh under load, and dragging the foot back in against the band makes the groin muscles do the work. In hockey players, weaker adductors have been linked with more groin strains.',
+    setup: [
+      'Anchor a long band low, at ankle height, and loop it around the ankle nearer the anchor.',
+      'Put that foot on a slider, or on a towel on a smooth floor.',
+      'Stand side-on, far enough away that the band is just tight. Hands at your chest.'
+    ],
+    steps: [
+      'Sit your hips back and bend the standing leg as the other foot slides out toward the anchor. The sliding leg stays straight.',
+      'Go only as far as you can control.',
+      'Press the slider into the floor and drag it back in with your inner thigh as you stand.',
+      'Do all your reps, then turn around and switch legs.'
+    ],
+    feel: ['The inner thigh of the sliding leg, most of all on the way back in.', 'The glute and quad of the standing leg.'],
+    avoid: ['Putting your weight on the sliding foot.', 'The standing knee caving inward.', 'Sliding further than you can pull back from.', 'Rounding your back.'],
+    easier: 'Drop the band. With no slider, do a Cossack squat instead.',
+    harder: 'Hold a dumbbell at your chest and take 3 seconds to slide out.'
+  },
+  {
+    id: 'sl-bridge-hf', anim: 'sl-bridge-hf', name: 'Single-leg bridge with hip flexor hold', tag: 'One glute drives while the other hip holds',
+    target: 'the glute of your planted leg and the front of the other hip',
+    equip: 'Mini band', rest: 60, from: 'Kaylee Weaver (@kaylee_runlifts)',
+    why: 'From Kaylee Weaver\'s set. One hip extends while the other holds a flexed position against the band, which is the split your hips make on every stride.',
+    setup: [
+      'Loop a mini band around both feet.',
+      'Lie on your back with one foot flat on the floor, heel about a foot from your glutes.',
+      'Pull the other knee toward your chest against the band and keep it there.'
+    ],
+    steps: [
+      'Drive through the planted heel and lift your hips until your body is straight from shoulder to knee.',
+      'Keep the other knee pulled in. Do not let the band take it away.',
+      'Squeeze the glute for 2 seconds at the top.',
+      'Lower slowly. Do all your reps, then switch legs.'
+    ],
+    feel: ['The glute of the planted leg doing the lifting.', 'The front of the other hip working to hold the knee in.'],
+    avoid: ['Hips tilting or dropping on the side of the lifted leg.', 'Arching your lower back at the top.', 'Pushing through your toes.', 'Letting the held knee drift away.'],
+    easier: 'Drop the band and hold the knee with your hands.',
+    harder: 'Rest a dumbbell on the hip of the planted leg.'
+  },
+  {
+    id: 'hip-airplane', anim: 'hip-airplane', name: 'Weighted hip airplane', tag: 'Rotate around one hip',
+    target: 'the glute of your standing leg',
+    equip: 'Light dumbbell or kettlebell', rest: 60, from: 'Kaylee Weaver (@kaylee_runlifts)',
+    why: 'From Kaylee Weaver\'s set. You hinge on one leg and then rotate your pelvis over that hip, which trains the standing hip to control rotation under load.',
+    setup: [
+      'Hug a light dumbbell to your chest. Learn the movement with no weight first.',
+      'Stand on one leg beside a wall or rack you can touch.'
+    ],
+    steps: [
+      'Hinge forward with a flat back until your chest and free leg make one line.',
+      'Open: rotate your chest and pelvis away from the standing leg, as if showing your belt buckle to the wall beside you.',
+      'Close: rotate back down and a little past, so the buckle points at your standing foot.',
+      'That is one rep. Stay hinged for all your reps, then switch legs.'
+    ],
+    feel: ['Deep in the glute of the standing leg, most of all as you close.', 'Your foot and ankle working to balance.'],
+    avoid: ['Turning only your shoulders while the pelvis stays still.', 'The standing knee caving inward.', 'Rushing.', 'Rounding your back.'],
+    easier: 'Use no weight and keep your fingertips on a wall.',
+    harder: 'Use a heavier weight, or pause for 2 seconds at each end.'
+  },
+  {
+    id: 'hip-flexor-plank', anim: 'hip-flexor-plank', name: 'Hip flexor plank', tag: 'Knee drive from a plank',
+    target: 'the front of the hip on the lifted leg and your abs',
+    equip: 'Mini band', rest: 45, from: 'Kaylee Weaver (@kaylee_runlifts)',
+    why: 'Named in Kaylee Weaver\'s set. This is the common version: a plank where one knee drives to the chest against a band. It strengthens the hip flexors while your trunk holds still, which helps knee drive and how fast your leg recovers between strides.',
+    setup: [
+      'Loop a mini band around both feet, across the arches.',
+      'Set up in a high plank with your hands under your shoulders and your body in one straight line.'
+    ],
+    steps: [
+      'Drive one knee toward your chest against the band.',
+      'Hold for 2 seconds. Your hips stay level and do not rise.',
+      'Return the foot under control and switch legs.',
+      'Alternate until you have done all your reps on each side.'
+    ],
+    feel: ['The crease at the front of the lifted hip.', 'Your abs holding the plank still.'],
+    avoid: ['Hips piking up as the knee comes in.', 'Sagging through the lower back.', 'Rushing it like a mountain climber.', 'Shoulders drifting behind your hands.'],
+    easier: 'Put your hands on a bench, or drop the band.',
+    harder: 'Hold each drive for 5 seconds.'
+  },
+  {
+    id: 'ball-groin-squeeze', anim: 'ball-groin-squeeze', name: 'Stability ball groin squeezes', tag: 'Gentle adductor strength',
+    target: 'your inner thighs',
+    equip: 'Full yoga ball', rest: 45, from: 'Kaylee Weaver (@kaylee_runlifts)',
+    why: 'From Kaylee Weaver\'s set. Squeezing a ball is a low-risk way to load the groin muscles, and it gives them a second dose in the week alongside the Copenhagen plank on Day 2.',
+    setup: [
+      'Lie on your back with your knees bent and your feet flat.',
+      'Hold the ball between your knees.'
+    ],
+    steps: [
+      'Squeeze the ball with both knees, building up to hard over a second or two.',
+      'Hold for 5 seconds while breathing normally.',
+      'Let go slowly, rest for a couple of seconds, and repeat.'
+    ],
+    feel: ['Both inner thighs working evenly.', 'No sharp pain in the groin. If there is, squeeze more gently.'],
+    avoid: ['Holding your breath.', 'Lifting your hips or arching your back.', 'Snapping into the squeeze.', 'Squeezing through sharp pain.'],
+    easier: 'Squeeze at about half effort.',
+    harder: 'Straighten your legs and squeeze the ball between your ankles.'
   }
 ];
 
@@ -691,20 +919,20 @@ window.EX = [
         { id: 'band-rotation', p: [R(3, '5 / side'), R(3, '6 / side'), R(4, '6 / side')] },
         { id: 'skater-hop', p: [R(3, '4 / side'), R(3, '6 / side'), R(3, '6 / side')] },
         { id: 'kb-swing', p: [R(4, '8'), R(4, '10'), R(5, '10')] },
-        { id: 'db-reverse-lunge', p: [R(3, '6 / side'), R(3, '8 / side'), R(4, '8 / side')] },
-        { id: 'lateral-walk-3', p: [R(3, '12 steps each way'), R(3, '12 steps each way'), R(3, '15 steps each way')] },
+        { id: 'transverse-lunge', p: [R(3, '6 / side'), R(3, '8 / side'), R(4, '8 / side')] },
+        { id: 'side-lunge-rnt', p: [H(3, 15, true), H(3, 20, true), H(3, 25, true)] },
         { id: 'leg-curl-machine', p: [R(3, '8'), R(3, '8'), R(4, '8')] },
         { id: 'bike-sprints', p: [I(6), I(8), I(10)] }
       ],
-      inSeason: ['band-rotation', 'skater-hop', 'kb-swing', 'db-reverse-lunge', 'lateral-walk-3', 'leg-curl-machine']
+      inSeason: ['band-rotation', 'skater-hop', 'kb-swing', 'transverse-lunge', 'side-lunge-rnt', 'leg-curl-machine']
     },
     {
       id: 'd2', name: 'Day 2', title: 'Strength and hips', focus: 'Posterior chain, adductors, core, upper body', mins: 55,
       items: [
         { id: 'med-ball-slam', p: [R(3, '5'), R(3, '6'), R(4, '6')] },
         { id: 'sl-rdl', p: [R(3, '6 / side'), R(3, '8 / side'), R(4, '8 / side')] },
-        { id: 'cossack-squat', p: [R(3, '5 / side'), R(3, '6 / side'), R(3, '8 / side')] },
-        { id: 'band-bridge-db', p: [R(3, '10'), R(3, '10'), R(4, '10')] },
+        { id: 'slider-side-lunge', p: [R(3, '5 / side'), R(3, '6 / side'), R(3, '8 / side')] },
+        { id: 'sl-bridge-hf', p: [R(3, '6 / side'), R(3, '8 / side'), R(4, '8 / side')] },
         { id: 'chest-press-machine', p: [R(3, '8'), R(3, '8'), R(4, '8')] },
         { id: 'db-row', p: [R(3, '8 / side'), R(3, '8 / side'), R(4, '8 / side')] },
         { id: 'copenhagen', p: [H(3, 15, true), H(3, 20, true), H(3, 25, true)] },
@@ -714,16 +942,18 @@ window.EX = [
       inSeason: []
     },
     {
-      id: 'd3', name: 'Day 3', title: 'Speed and conditioning', focus: 'Jumping, fast feet, hamstrings, balance, repeat efforts', mins: 45,
+      id: 'd3', name: 'Day 3', title: 'Speed and conditioning', focus: 'Jumping, fast feet, hamstrings, hip control, repeat efforts', mins: 50,
       items: [
         { id: 'broad-jump', p: [R(3, '4'), R(3, '5'), R(4, '5')] },
         { id: 'lateral-shuffle', p: [R(4, '6 steps each way'), R(4, '6 steps each way'), R(5, '6 steps each way')] },
         { id: 'goblet-squat', p: [R(3, '8'), R(3, '8'), R(4, '8')] },
         { id: 'ball-ham-curl', p: [R(3, '8'), R(3, '10'), R(3, '10')] },
-        { id: 'half-ball-reach', p: [R(2, '6 / side'), R(2, '8 / side'), R(3, '8 / side')] },
+        { id: 'hip-airplane', p: [R(2, '4 / side'), R(2, '5 / side'), R(3, '5 / side')] },
+        { id: 'hip-flexor-plank', p: [R(2, '6 / side'), R(3, '6 / side'), R(3, '8 / side')] },
+        { id: 'ball-groin-squeeze', p: [R(2, '5 squeezes'), R(3, '5 squeezes'), R(3, '6 squeezes')] },
         { id: 'bike-intervals', p: [I(6), I(8), I(10)] }
       ],
-      inSeason: ['broad-jump', 'lateral-shuffle', 'ball-ham-curl'],
+      inSeason: ['broad-jump', 'lateral-shuffle', 'ball-ham-curl', 'hip-flexor-plank'],
       inSeasonExtra: [{ id: 'copenhagen', p: [H(3, 15, true), H(3, 20, true), H(3, 25, true)] }]
     }
   ];
@@ -742,17 +972,19 @@ window.EX = [
   /* A short at-home session for the days you are not in the gym: active mobility first, then band activation. */
   const same = r => [r, r, r];
   window.DAILY = {
-    id: 'daily', name: 'Daily', title: 'Daily hips', focus: 'Nine minutes at home with a band, for the days you are not in the gym', mins: 9,
+    id: 'daily', name: 'Daily', title: 'Daily hips', focus: 'Ten minutes at home with a mini band, for the days you are not in the gym', mins: 10,
     items: [
       { id: 'hip-90-90', p: same(R(1, '8 / side')) },
-      { id: 'hip-90-90-liftoff', p: same(R(1, '6 / side')) },
+      { id: 'straddle-reach-rotate', p: same(H(2, 30, true)) },
+      { id: 'prone-hip-ir', p: same(R(1, '10 / side')) },
       { id: 'worlds-greatest', p: same(R(1, '5 / side')) },
-      { id: 'adductor-rockback', p: same(R(1, '8 / side')) },
-      { id: 'band-ham-raise', p: same(R(1, '10 / side')) },
-      { id: 'band-march', p: same(R(1, '8 / side')) },
-      { id: 'glute-bridge-march', p: same(R(1, '10')) }
+      { id: 'side-plank-leg-raise', p: same(R(1, '8 / side')) },
+      { id: 'monster-walk', p: same(H(1, 60, true)) }
     ]
   };
+
+  /* Moves that left the plan when his coaches' drills came in. Still good swaps on a busy day. */
+  window.EXTRAS = ['db-reverse-lunge', 'lateral-walk-3', 'cossack-squat', 'band-bridge-db', 'half-ball-reach', 'hip-90-90-liftoff', 'adductor-rockback', 'band-ham-raise', 'band-march'];
 
   window.SOURCES = [
     ['Hip strength and flexibility vs. adductor strains in NHL players (Am J Sports Med, 2001)', 'https://pubmed.ncbi.nlm.nih.gov/11292035/'],
@@ -768,6 +1000,7 @@ window.EX = [
     ['STACK: hockey conditioning with high-intensity bike intervals', 'https://www.stack.com/?p=121583'],
     ['Training & Conditioning: Michael Boyle on preseason hockey conditioning', 'https://training-conditioning.com/article/before-the-puck-drops'],
     ['Breaking Muscle: abductors and adductors for hockey, including in-season frequency', 'https://breakingmuscle.com/how-to-strengthen-the-abductors-and-adductors-for-hockey/'],
+    ['Lateral band walks and monster walks: review of muscle activity (2025)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12372021/'],
     ['StrengthLog: how often hockey players should lift in each part of the year', 'https://www.strengthlog.com/strength-training-for-hockey/'],
     ['Stretching type, duration and range of motion (Int J Sports Med, 2018)', 'https://pubmed.ncbi.nlm.nih.gov/29506306/'],
     ['Dr. Mat Frankel: mobility, activation, strength, in that order', 'https://drmatfrankel.mvt.so/'],

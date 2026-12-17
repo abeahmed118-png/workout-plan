@@ -217,7 +217,7 @@
       h += '<p class="lede">' + (allDone ? 'Every session is done this week. Rest up, or run one again.' : esc(dayMeta(hero)) + ', after an 8 minute warm-up.') + '</p>' +
         goLink('Start ' + hero.name, '#/go/' + hero.id);
     }
-    if (!(resume && resume.day === 'daily')) h += '<a class="plain" href="#/go/daily">' + (doneToday('daily') ? 'Daily hips is done for today. Run it again' : 'Not a gym day? Do the 9 minute daily hips') + '</a>';
+    if (!(resume && resume.day === 'daily')) h += '<a class="plain" href="#/go/daily">' + (doneToday('daily') ? 'Daily hips is done for today. Run it again' : 'Not a gym day? Do the ' + window.DAILY.mins + ' minute daily hips') + '</a>';
     h += '</section>';
     h += '<section><h2 class="pad-h">This week</h2><div class="roster">';
     days.forEach(d => {
@@ -285,7 +285,7 @@
       h += '<p class="rxline"><b>' + esc(rxText(it)) + '</b>' + (ex.rest ? 'Rest ' + ex.rest + ' seconds between sets.' : (r.rounds ? 'Go all out on every round.' : 'No rest needed.')) + '</p>';
       if (r.rounds) h += goLink('Open the interval timer', '#/timer?work=' + ex.timer.work + '&rest=' + ex.timer.rest + '&rounds=' + r.rounds + '&ex=' + id, 'quiet');
     }
-    h += '<p>' + esc(ex.why) + '</p><p class="note">You need: ' + esc(ex.equip.toLowerCase()) + '.</p></section>';
+    h += '<p>' + esc(ex.why) + '</p><p class="note">You need: ' + esc(ex.equip.toLowerCase()) + '.' + (ex.from ? ' Drill from ' + esc(ex.from) + '.' : '') + '</p></section>';
     h += '<div class="pad-x">' + coaching(ex) + '<section class="sec"><h2>Your load</h2><label class="note" for="loadin">Note what you used, so you can beat it next time.</label><input id="loadin" class="txt" type="text" placeholder="35 lb for 8, 8, 7" value="' + esc(S.loads[id] || '') + '" data-ex="' + id + '"></section></div>';
     return h;
   }
@@ -294,6 +294,7 @@
   function libraryView() {
     const groups = [['Warm-up', window.WARMUP.items.map(i => i.id)], ['Daily hips', window.DAILY.items.map(i => i.id)]];
     window.DAYS.forEach(d => groups.push([d.name + ', ' + d.title.toLowerCase(), d.items.map(i => i.id)]));
+    groups.push(['Other moves you can swap in', window.EXTRAS || []]);
     const seen = {};
     let h = '<header class="rink top-sub"><h1 class="poster sm">Moves</h1><p class="hsub">Every exercise in the plan, with its demo and coaching.</p></header>';
     h += '<section class="pad"><label class="vh" for="filter">Search moves</label><input id="filter" class="txt" type="search" placeholder="Search moves"></section>';
@@ -313,7 +314,7 @@
   function guideView() {
     let h = '<header class="rink top-sub"><h1 class="poster sm">Guide</h1><p class="hsub">How to run the plan.</p></header><div class="pad-x first">';
     h += '<section class="sec"><h2>Weekly rhythm</h2><p>Three sessions a week with at least a day between them. Monday, Wednesday and Friday works well. Each one starts with the 8 minute warm-up and runs 45 to 55 minutes. On the other days, do the daily hips session.</p></section>';
-    h += '<section class="sec"><h2>Daily hips</h2><p>Nine minutes at home with a long band and a mini band. It runs active mobility first, then band activation, so your hips get the range and then learn to use it. On gym days the warm-up covers the same ground, so you can skip it.</p><p class="note">It is all controlled movement with no long holds, so it also works before a game. Stop any drill that pinches at the front of the hip or hurts in the groin.</p></section>';
+    h += '<section class="sec"><h2>Daily hips</h2><p>Ten minutes at home with a mini band. It runs active mobility first, then activation, so your hips get the range and then learn to use it. The drills come from Don Zerio and Dr. Mat Frankel. On gym days the warm-up covers similar ground, so you can skip it.</p><p class="note">It is all controlled movement with no long holds, so it also works before a game. Stop any drill that pinches at the front of the hip or hurts in the groin.</p></section>';
     h += '<section class="sec"><h2>Six weeks, three stages</h2><ol class="steps"><li><b>Weeks 1 and 2.</b> Low end of every range. Learn the moves.</li><li><b>Weeks 3 and 4.</b> Add load once every set looks clean. Conditioning rounds go up.</li><li><b>Weeks 5 and 6.</b> Top volume. The strength lifts gain a set.</li></ol><p class="note">The app moves you through these from the day you first opened it. Change your week under Your plan on the Train screen.</p></section>';
     h += '<section class="sec"><h2>How hard to go</h2><ul class="dots"><li><b>Strength lifts.</b> Stop with 1 to 3 good reps left. Never grind a rep.</li><li><b>Power moves.</b> Band presses, hops, jumps, swings and slams go at full speed with long rests. End the set the moment you slow down.</li><li><b>Conditioning.</b> Go all out on the work interval. If your output collapses in the last rounds, do one round fewer next time.</li></ul></section>';
     h += '<section class="sec"><h2>In-season</h2><p>Switch under Your plan on the Train screen. It drops to two sessions, Day 1 and a shorter Day 3, and keeps the Copenhagen and lateral band work. Games supply the conditioning.</p></section>';
@@ -434,7 +435,8 @@
       body = '<p class="pl-block">' + esc(where) + '</p><h1 class="pl-name">' + esc(ex.name) + '</h1>' +
         '<div class="pl-rx"><span class="pl-big">' + esc(rxBig(st.it)) + '</span>' + (n > 1 ? '<span class="pl-set">Set ' + (live.set + 1) + ' of ' + n + '</span>' : (rx.rounds ? '<span class="pl-set">' + ex.timer.work + ' s hard, ' + ex.timer.rest + ' s easy</span>' : '')) + '</div>' +
         (n > 1 ? setBalls(n, live.set) : '') +
-        '<p class="pl-feel"><i class="limb"></i>Feel it in ' + esc(ex.target) + '.</p>';
+        '<p class="pl-feel"><i class="limb"></i>Feel it in ' + esc(ex.target) + '.</p>' +
+        (ex.setNotes && ex.setNotes[live.set] ? '<p class="pl-note">' + esc(ex.setNotes[live.set]) + '</p>' : '');
       if (!timed && !solo(st.day)) body += '<label class="pl-load"><span>Load</span><input id="loadin" class="txt" type="text" placeholder="' + esc(S.loads[st.it.id] ? 'Last time: ' + S.loads[st.it.id] : 'Optional, like 35 lb') + '" value="" data-ex="' + st.it.id + '" data-keep="1"></label>';
       const after = lastSet && lastStep ? 'finish' : (ex.rest > 0 ? 'start rest' : (lastSet ? 'next move' : 'next set'));
       if (timed) {
@@ -454,12 +456,13 @@
         end: () => { seq = null; chime(); buzz([200, 100, 200]); live.mode = 'work'; drawPlayer(); }
       }).start();
     } else if (live.mode === 'timer') {
-      const verb = st.it.id === 'foam-roll' ? 'Roll' : 'Hold';
+      const verb = ex.verb || 'Hold';
+      const sides = ex.sides || [verb + ', first side', verb + ', second side'];
       let phases;
       if (rx.rounds) phases = intervalPhases(ex.timer.work, ex.timer.rest, rx.rounds);
       else {
-        phases = [{ k: 'ready', sec: 5, label: 'Get into position' }, { k: 'work', sec: rx.hold, label: verb + (rx.side ? ', first side' : '') }];
-        if (rx.side) phases.push({ k: 'ready', sec: 5, label: 'Switch sides' }, { k: 'work', sec: rx.hold, label: verb + ', second side' });
+        phases = [{ k: 'ready', sec: 5, label: 'Get into position' }, { k: 'work', sec: rx.hold, label: rx.side ? sides[0] : verb }];
+        if (rx.side) phases.push({ k: 'ready', sec: 5, label: ex.sides ? 'Change over' : 'Switch sides' }, { k: 'work', sec: rx.hold, label: sides[1] });
       }
       seq = Seq(phases, {
         phase: ph => { root.dataset.state = STATE[ph.k]; },

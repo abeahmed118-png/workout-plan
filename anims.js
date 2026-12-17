@@ -437,5 +437,179 @@
     };
   })();
 
+  /* ---------- DRILLS FROM HIS COACHES ---------- */
+  const postAt = (x, h, left) => rect(x, 30, 12, 211, '#0f2f96', '#5f86ee', 3) + `<circle cx="${left ? x : x + 12}" cy="${240 - h}" r="5" fill="#ffe066"/>`;
+
+  A['side-plank-leg-raise'] = {
+    view: 'front', hl: ['lth', 'torso'],
+    base: { hx: 176, hh: 42, t: -88, hd: -6, ra: [262, 6], rk: [0, -1], lk: [0, 1], rwa: [146, 5], rel: [-1, -1], lwa: [188, 58], lel: [-0.3, 1] },
+    keys: [
+      { la: [272, 44], cap: 'Bottom knee down, elbow under shoulder, hips lifted', d: 0.9, hold: 0.5 },
+      { la: [264, 88], cap: 'Raise the top leg, toes pointing forward. Hips stay high', d: 1.0, hold: 0.8 }
+    ]
+  };
+
+  A['monster-walk'] = {
+    view: 'front', wide: true, hl: ['legs'],
+    base: { hh: 80, hx: 200, la: [172, 4], ra: [228, 4], lf: 180, lk: [-1, 0.2], rk: [1, 0.2], lw: [-20, -28], rw: [20, -28], lel: [-1, -0.5], rel: [1, -0.5] },
+    bands: [{ a: 'la', b: 'ra' }],
+    keys: [
+      { cap: 'Quarter squat, band around your ankles, feet apart', d: 0.28, hold: 0.12 },
+      { la: [146, 16], hx: 194, cap: 'Step forward and out on a diagonal', d: 0.25, hold: 0.0 },
+      { la: [148, 4], hx: 190, cap: 'Plant it wide. The band stays tight', d: 0.3, hold: 0.1 },
+      { la: [164, 4], ra: [254, 16], hx: 206, cap: 'Now the other foot, forward and out', d: 0.25, hold: 0.0 },
+      { la: [172, 4], ra: [252, 4], hx: 210, cap: 'Quick steps, knees over toes', d: 0.3, hold: 0.1 }
+    ]
+  };
+
+  A['transverse-lunge'] = {
+    view: 'front', wide: true, hl: ['legs'],
+    base: { la: [142, 4], lf: 180, lk: [-1, 0.2], rk: [1, 0.2], lw: [8, -24], rw: [-8, -24], lel: [0, -1], rel: [0, -1] },
+    props: [{ type: 'kb', r: 10, at: 'hands' }],
+    keys: [
+      { hx: 152, hh: 98, ra: [166, 4], cap: 'Push off and stand tall, weight at your chest', d: 1.0, hold: 0.35 },
+      { hx: 222, hh: 62, t: 10, ra: [270, 4], cap: 'Step back and out, turning that foot and your hips open. Sit into it', d: 1.0, hold: 0.7 }
+    ]
+  };
+
+  A['side-lunge-rnt'] = {
+    view: 'front', wide: true, hl: ['lth', 'lsh'],
+    base: { hh: 62, t: -8, la: [128, 4], lf: 180, ra: [262, 4], lk: [-1, 0.3], rk: [1, 0.2], lw: [6, -26], rw: [-6, -26], lel: [0, -1], rel: [0, -1] },
+    bands: [{ a: 'lk', b: [334, 62] }],
+    scene: [postAt(334, 62, true)],
+    keys: [
+      { hx: 172, cap: 'The band drags the knee in. Hold it out over your toes', d: 1.1, hold: 0.7 },
+      { hx: 166, la: [124, 4], cap: 'Sink into the side lunge and hold, chest up', d: 1.1, hold: 0.9 }
+    ]
+  };
+
+  A['slider-side-lunge'] = {
+    view: 'front', wide: true, hl: ['legs'],
+    base: { la: [150, 4], lf: 180, lk: [-1, 0.3], rk: [1, 0.2], lw: [8, -26], rw: [-8, -26], lel: [0, -1], rel: [0, -1] },
+    props: [{ type: 'slider', at: 'ra', off: [6, -5] }],
+    bands: [{ a: 'ra', b: [334, 14] }],
+    scene: [postAt(334, 14, true)],
+    keys: [
+      { hx: 164, hh: 98, ra: [180, 4], cap: 'Drag the slider back in with your inner thigh and stand tall', d: 1.4, hold: 0.4 },
+      { hx: 168, hh: 64, t: -6, ra: [254, 4], cap: 'Sit back on the standing leg as the other foot slides out', d: 1.2, hold: 0.5 }
+    ]
+  };
+
+  A['sl-bridge-hf'] = {
+    view: 'side', hl: ['lth', 'torso', 'rth'],
+    base: { la: [262, 4], lk: [0, 1], rk: [-1, 0.5], lwa: [214, 6], rwa: [216, 6], hd: -10, lel: [0, 1], rel: [0, 1] },
+    bands: [{ a: 'la', b: 'ra' }],
+    scene: [rect(100, 236, 240, 5, '#5f86ee', '#5f86ee', 2)],
+    keys: [
+      { hx: 210, hh: 12, t: -92, ra: [236, 62], cap: 'One foot down. Pull the other knee to your chest against the band', d: 0.9, hold: 0.35 },
+      { hx: 206, hh: 32, t: -112, ra: [230, 84], cap: 'Bridge up on one leg. The knee stays pulled in', d: 0.8, hold: 1.0 }
+    ]
+  };
+
+  A['hip-airplane'] = {
+    view: 'side', hl: ['lth', 'lsh', 'torso'],
+    base: { la: [200, 4], lk: [1, 0], lel: [-1, 0.2], rel: [-1, 0.2] },
+    props: [{ type: 'db', at: 'hands' }],
+    keys: [
+      { hx: 200, hh: 100, t: 0, ra: [196, 4], rk: [1, 0], lw: [14, -22], rw: [12, -24], cap: 'Stand on one leg, weight hugged to your chest', d: 1.0, hold: 0.3 },
+      { hx: 178, hh: 94, t: 68, hd: -28, ra: [88, 70], rk: [0, -1], rf: 90, lw: [10, -20], rw: [8, -22], cap: 'Hinge until your chest and back leg make one line', d: 1.0, hold: 0.4 },
+      { hx: 178, hh: 97, t: 60, hd: -62, ra: [94, 86], rk: [0, -1], rf: 10, lw: [2, -12], rw: [0, -14], cap: 'Open: turn your belt buckle out to the side', d: 1.0, hold: 0.7 },
+      { hx: 178, hh: 92, t: 73, hd: -8, ra: [86, 60], rk: [0, -1], rf: 120, lw: [14, -24], rw: [12, -26], cap: 'Close: turn it down toward your standing foot', d: 1.0, hold: 0.7 }
+    ]
+  };
+
+  A['hip-flexor-plank'] = {
+    view: 'side', hl: ['lth', 'rth', 'torso'],
+    base: { hx: 170, hh: 46, t: 66, hd: -22, lwa: [236, 4], rwa: [230, 4], lel: [0.3, 1], rel: [0.3, 1], lf: 60, rf: 60, lk: [1, 0.4], rk: [1, 0.4] },
+    bands: [{ a: 'la', b: 'ra' }],
+    keys: [
+      { la: [80, 12], ra: [78, 12], cap: 'High plank, band around both feet, body in one line', d: 0.6, hold: 0.3 },
+      { la: [176, 14], lf: 10, ra: [78, 12], cap: 'Drive one knee to your chest against the band. Hold 2 seconds', d: 0.6, hold: 1.0 },
+      { la: [80, 12], ra: [78, 12], cap: 'Back to the plank. Hips stay level', d: 0.6, hold: 0.2 },
+      { la: [80, 12], ra: [174, 14], rf: 10, cap: 'Other knee. Do not let your hips rise', d: 0.6, hold: 1.0 }
+    ]
+  };
+
+  // Top-view drills: straddle reach and rotate, prone internal rotation, ball squeeze
+  (function () {
+    const L = (pts, w, c, o) => `<polyline points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o ? ' opacity="' + o + '"' : ''}/>`;
+    const e = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+    const head = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15.5" fill="#0f2f96"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="#ffffff"/>`;
+    const dot = (p, r, c) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${c || '#ffffff'}" stroke="#0f2f96" stroke-width="2.5"/>`;
+    const label = `<text x="200" y="26" text-anchor="middle" font-size="13" fill="#ffffff" font-family="Archivo, system-ui" font-weight="600">Seen from above</text>`;
+    const back = `<circle cx="200" cy="148" r="108" fill="#0f2f96" opacity=".45"/>`;
+    const limb = (pts, c) => L(pts, 15, '#0f2f96') + L(pts, 10, c);
+
+    A['straddle-reach-rotate'] = {
+      view: 'top', keys: [{}], thumbT: 2.6,
+      custom(time) {
+        const cyc = 6.4, tt = time % cyc;
+        let reach, rot, cap;
+        if (tt < 0.8) { reach = 0; rot = 0; cap = 'Wide straddle, toes pulled up, knee straight'; }
+        else if (tt < 1.6) { reach = e((tt - 0.8) / 0.8); rot = 0; cap = 'Reach through the heel. Make the leg longer'; }
+        else if (tt < 3.1) { reach = 1; rot = e((tt - 1.6) / 1.5); cap = 'Keep reaching and turn the whole leg in'; }
+        else if (tt < 5.1) { reach = 1; rot = 1 - 2 * e((tt - 3.1) / 2.0); cap = 'Then turn it out. Slow, from the hip'; }
+        else if (tt < 5.8) { reach = 1; rot = -1 + e((tt - 5.1) / 0.7); cap = 'Back to the middle'; }
+        else { reach = 1 - e((tt - 5.8) / 0.6); rot = 0; cap = 'Relax, then go again'; }
+        const H = [200, 92];
+        const dir = [0.62, 0.785], perp = [-0.785, 0.62];
+        const len = 132 + 8 * reach;
+        const heelR = [H[0] + 12 + dir[0] * len, H[1] + dir[1] * len];
+        const toeR = [heelR[0] + perp[0] * 17 * rot, heelR[1] + perp[1] * 17 * rot];
+        const heelL = [H[0] - 12 - dir[0] * 132, H[1] + dir[1] * 132];
+        let s = back + label;
+        s += limb([[H[0] - 20, H[1] - 6], [170, 52]], '#ffffff') + limb([[H[0] + 20, H[1] - 6], [230, 52]], '#ffffff');
+        s += limb([[H[0] - 12, H[1]], heelL], '#ffffff') + dot(heelL, 8);
+        s += limb([[H[0] + 12, H[1]], heelR], '#ff6a0d');
+        s += L([heelR, toeR], 16, '#0f2f96') + L([heelR, toeR], 11, '#ffffff') + dot(toeR, 6.5);
+        s += `<ellipse cx="${H[0]}" cy="${H[1] - 4}" rx="34" ry="18" fill="#0f2f96"/><ellipse cx="${H[0]}" cy="${H[1] - 4}" rx="30" ry="14.5" fill="#ffffff"/>` + head(H[0], H[1] - 8);
+        return { svg: s, cap, idx: reach > 0.5 ? 1 : 0 };
+      }
+    };
+
+    A['prone-hip-ir'] = {
+      view: 'top', keys: [{}], thumbT: 2.4,
+      custom(time) {
+        const cyc = 5.2, tt = time % cyc;
+        let u, cap;
+        if (tt < 0.8) { u = 0; cap = 'Face down, one knee bent so the shin points up'; }
+        else if (tt < 1.8) { u = e((tt - 0.8) / 1.0); cap = 'Let the foot fall outward, then pull it further yourself'; }
+        else if (tt < 4.2) { u = 1; cap = 'Hold 5 seconds. Both hip bones stay on the floor'; }
+        else { u = 1 - e((tt - 4.2) / 1.0); cap = 'Bring the shin back up'; }
+        const hipL = [188, 148], hipR = [212, 148], knee = [214, 196];
+        const foot = [knee[0] + 40 * Math.sin(u * 0.72), knee[1] - 4 * u];
+        let s = back + label;
+        s += limb([[178, 78], [160, 58], [188, 46]], '#ffffff') + limb([[222, 78], [240, 58], [212, 46]], '#ffffff');
+        s += limb([hipL, [186, 236]], '#ffffff');
+        s += limb([hipR, knee], '#ff6a0d');
+        s += L([[200, 74], [200, 146]], 42, '#0f2f96') + L([[200, 74], [200, 146]], 36, '#ffffff');
+        s += head(200, 50);
+        s += L([knee, foot], 15, '#0f2f96') + L([knee, foot], 10, '#ff6a0d') + dot(foot, 8.5);
+        return { svg: s, cap, idx: u > 0.5 ? 1 : 0 };
+      }
+    };
+
+    A['ball-groin-squeeze'] = {
+      view: 'top', keys: [{}], thumbT: 2.0,
+      custom(time) {
+        const cyc = 5.4, tt = time % cyc;
+        let u, cap;
+        if (tt < 0.9) { u = 0; cap = 'Knees bent, feet flat, ball between your knees'; }
+        else if (tt < 1.6) { u = e((tt - 0.9) / 0.7); cap = 'Squeeze the ball with both knees'; }
+        else if (tt < 4.4) { u = 1; cap = 'Hold 5 seconds. Keep breathing'; }
+        else { u = 1 - e((tt - 4.4) / 0.9); cap = 'Let go slowly'; }
+        const kL = [170 + 7 * u, 192], kR = [230 - 7 * u, 192];
+        let s = back + label;
+        s += limb([[178, 78], [164, 138]], '#ffffff') + limb([[222, 78], [236, 138]], '#ffffff');
+        s += limb([kL, [176, 236]], '#ffffff') + limb([kR, [224, 236]], '#ffffff');
+        s += L([[200, 72], [200, 146]], 42, '#0f2f96') + L([[200, 72], [200, 146]], 36, '#ffffff');
+        s += head(200, 50);
+        s += limb([[188, 150], kL], '#ff6a0d') + limb([[212, 150], kR], '#ff6a0d');
+        s += `<ellipse cx="200" cy="190" rx="${(22 - 6 * u).toFixed(1)}" ry="${(22 + 3 * u).toFixed(1)}" fill="rgba(255,255,255,.28)" stroke="#ffffff" stroke-width="2.5"/>`;
+        return { svg: s, cap, idx: u > 0.5 ? 1 : 0 };
+      }
+    };
+  })();
+
   window.ANIMS = A;
 })();

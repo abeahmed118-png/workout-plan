@@ -160,6 +160,8 @@
         return `<rect x="${f1(pos[0] - 15)}" y="${f1(FLOOR - pos[1] - 3)}" width="30" height="6" rx="3" fill="${C.soft}"/>`;
       case 'handle':
         return `<line x1="${x}" y1="${f1(FLOOR - pos[1] - 9)}" x2="${x}" y2="${f1(FLOOR - pos[1] + 9)}" stroke="${C.band}" stroke-width="5" stroke-linecap="round"/>`;
+      case 'slider':
+        return `<rect x="${f1(pos[0] - 13)}" y="${f1(FLOOR - pos[1] - 3)}" width="26" height="6" rx="3" fill="${C.band}" stroke="${C.edge}" stroke-width="2"/>`;
       case 'pad':
         return `<rect x="${f1(pos[0] - 4)}" y="${f1(FLOOR - pos[1] - 10)}" width="8" height="20" rx="4" fill="${C.soft}" stroke="#fff" stroke-width="1.5"/>`;
       default: return '';

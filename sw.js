@@ -1,4 +1,4 @@
-const CACHE = 'hockey-prep-v3';
+const CACHE = 'hockey-prep-v4';
 const FILES = ['./', 'index.html', 'styles.css', 'engine.js', 'anims.js', 'data.js', 'app.js', 'manifest.webmanifest', 'fonts/archivo.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

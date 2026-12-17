@@ -170,6 +170,7 @@ ul.src a{color:var(--tile);text-underline-offset:3px}
 .pl-balls i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--ink)}
 .pl-balls i.on{background:var(--ball)}
 .pl-feel{margin:14px 0 0;font-size:16px}
+.pl-note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--board);font-size:15px;font-weight:600}
 .pl-load{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600;font-size:15px}
 .pl-load .txt{flex:1;min-height:44px;padding:8px 12px;font-weight:400}
 .pl-next{margin:14px 0 0;text-align:center;font-size:17px;font-weight:600}
