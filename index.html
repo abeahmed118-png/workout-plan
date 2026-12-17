@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ball Hockey Training</title>
-<meta name="theme-color" content="#0b1118">
+<title>Hockey Prep</title>
+<meta name="description" content="A band, hip and power training plan for ball hockey, with a guided workout mode and moving demos.">
+<meta name="theme-color" content="#1747d1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,17 +13,19 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main id="view" aria-live="polite"></main>
+<main id="view"></main>
 <div id="restbar" role="status"></div>
-<nav id="nav" aria-label="Main">
-  <a href="#/" data-tab="train"><svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zM19 10h2v4h-2zM6 8h2v8H6zM16 8h2v8h-2zM8 11h8v2H8z"/></svg><span>Train</span></a>
-  <a href="#/library" data-tab="library"><svg viewBox="0 0 24 24"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg><span>Library</span></a>
-  <a href="#/timer" data-tab="timer"><svg viewBox="0 0 24 24"><path d="M9 2h6v2H9zM12 6a8 8 0 100 16 8 8 0 000-16zm1 3v5h-4v-2h2V9z"/></svg><span>Timer</span></a>
-  <a href="#/guide" data-tab="guide"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><span>Guide</span></a>
-</nav>
+<div id="sheet"></div>
+<nav id="nav" aria-label="Main"><div class="in">
+  <a href="#/" data-tab="train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L5 13.5h5.5L9.5 22 19 9.5h-5.8z"/></svg><span>Train</span></a>
+  <a href="#/library" data-tab="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Moves</span></a>
+  <a href="#/timer" data-tab="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 1.5h6v2.5H9zM12 5.5a8.5 8.5 0 100 17 8.5 8.5 0 000-17zm1.3 3.5v6h-2.6V9z"/></svg><span>Timer</span></a>
+  <a href="#/guide" data-tab="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11a3 3 0 013 3v15H8a3 3 0 01-3-3zm3 4v2.4h8V7zm0 4.6V14h6v-2.4z"/></svg><span>Guide</span></a>
+</div></nav>
 <script src="engine.js"></script>
 <script src="anims.js"></script>
 <script src="data.js"></script>

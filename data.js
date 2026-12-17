@@ -1,8 +1,9 @@
-/* Exercise library + weekly plan. rx arrays = [weeks 1-2, weeks 3-4, weeks 5-6]. */
+/* Exercise library and weekly plan. */
 window.EX = [
   /* ===================== WARM-UP ===================== */
   {
     id: 'foam-roll', anim: 'foam-roll', name: 'Foam roll: hip flexors and quads', tag: 'Prep the tissue before you move',
+    target: 'the front of your thigh',
     equip: 'Foam roller', rest: 0,
     why: 'Years of sitting leave the front of the hip short and stiff. Rolling first makes the stretches and hip-drive work that follow easier to get into.',
     setup: [
@@ -23,6 +24,7 @@ window.EX = [
   },
   {
     id: 'hip-flexor-stretch', anim: 'hip-flexor-stretch', name: 'Half-kneeling hip flexor stretch', tag: 'Open the front of the hip',
+    target: 'the front of your back hip',
     equip: 'Mat or pad', rest: 0,
     why: 'A short hip flexor stops you extending the hip fully, which costs stride length and drive. The glute squeeze is what turns this from a lazy lunge into a real stretch.',
     setup: [
@@ -44,6 +46,7 @@ window.EX = [
   },
   {
     id: 'hip-90-90', anim: 'hip-90-90', name: '90/90 hip switches', tag: 'Hip rotation both directions',
+    target: 'deep in the hip',
     equip: 'Floor', rest: 0,
     why: 'Skating and cutting need your hip to rotate freely in both directions. This works inside and outside rotation in one movement, and you will feel quickly which side is tighter.',
     setup: [
@@ -64,6 +67,7 @@ window.EX = [
   },
   {
     id: 'lateral-walk', anim: 'lateral-walk', name: 'Mini-band lateral walks', tag: 'Wake up the outer hips',
+    target: 'your outer glutes',
     equip: 'Mini band', rest: 45,
     why: 'The outer glutes keep your knee tracking over your foot when you cut and stop. Activating them now means they are switched on for the heavy work later.',
     setup: [
@@ -84,6 +88,7 @@ window.EX = [
   },
   {
     id: 'glute-bridge-march', anim: 'glute-bridge-march', name: 'Glute bridge marches', tag: 'Hips stay level on one leg',
+    target: 'your glutes',
     equip: 'Mat', rest: 30,
     why: 'Bridging teaches you to drive with the glutes. The march adds single-leg control, which is what skating and sprinting demand: a level pelvis while one leg moves.',
     setup: [
@@ -104,29 +109,31 @@ window.EX = [
 
   /* ===================== DAY 1 ===================== */
   {
-    id: 'med-ball-rot-throw', anim: 'med-ball-rot-throw', name: 'Med ball rotational wall throw', tag: 'Rotational power from the hips',
-    equip: 'Med ball and a sturdy wall', rest: 75,
-    why: 'Shooting, passing and cutting all start in the hips and finish through the torso. Throwing a ball trains that sequence at speed, which is what makes you feel explosive.',
+    id: 'band-rotation', anim: 'band-rotation', name: 'Band rotational press', tag: 'Rotational power, nothing thrown',
+    target: 'your hips and obliques',
+    equip: 'Long band, sturdy anchor', rest: 75,
+    why: 'Shooting, passing and cutting start in the hips and finish through the torso. A fast band press trains that sequence without throwing anything, so it works in a gym with ordinary walls.',
     setup: [
-      'Stand side-on to a solid wall, about 3 feet away. Feet a little wider than your shoulders, knees soft.',
-      'Pick a ball you can throw fast. A light to medium ball (roughly 6 to 10 lb) beats a heavy one that slows you down.',
-      'Hold the ball at your hip on the side away from the wall, arms relaxed.',
-      'If wall throws are not allowed in your gym, do rotational slams into the floor instead.'
+      'Loop a long band around a sturdy upright at chest height, such as a machine frame. Check the band for nicks, then tug it hard to make sure it will not slip.',
+      'Stand side-on to the anchor, about two big steps away, so the band is already taut.',
+      'Hold the band in both hands against the side of your chest nearest the anchor. Feet a little wider than your shoulders, knees soft.',
+      'Pick a light or medium band. You should be able to move it fast.'
     ],
     steps: [
-      'Shift your weight onto the back leg and rotate slightly away from the wall to load the hips.',
-      'Explode: push off the back foot, turn the hips first, then the torso, then let the arms follow and release the ball at the wall.',
-      'Let your back heel come off the floor and pivot. Finish facing the wall.',
-      'Catch the rebound with soft hands, and flow straight into the next rep.',
-      'Do 6 throws, then switch sides. That is one set.'
+      'Shift your weight onto the leg nearest the anchor and let your hips turn slightly toward it.',
+      'Drive off that foot. Turn your hips first, then your chest, and punch both hands straight out in front of your far shoulder.',
+      'Let the back heel lift and pivot, like the finish of a shot.',
+      'Hold the finish for a beat, then take about 2 seconds to come back. You control the band on the way in.',
+      'Do all your reps on one side, then turn around and repeat.'
     ],
-    feel: ['Power coming from your hips and the sides of your trunk, not your arms.', 'A snappy, athletic feeling. Your obliques should be fatigued, but not your shoulders.', 'If you feel it mostly in your arms, you are throwing with your arms only.'],
-    avoid: ['Spinning on two flat feet without driving off the back leg.', 'Using a ball so heavy the throw is slow.', 'Standing too close so the ball bounces back into you.', 'Training tired. Power reps only count when they are fast.'],
-    easier: 'Use a lighter ball and throw at about 70% effort.',
-    harder: 'Step into the throw, or use a heavier ball while keeping the speed.'
+    feel: ['The hip and glute nearest the anchor firing first, then the sides of your trunk.', 'A fast, snappy press. If your arms and shoulders tire before your trunk does, the band is too heavy or you are pressing with your arms.'],
+    avoid: ['Pressing with the arms while the hips stay still.', 'A band so heavy that the rep is slow.', 'Letting the band snap you back to the start.', 'Leaning away from the anchor instead of rotating.'],
+    easier: 'Stand closer to the anchor, or use a lighter band.',
+    harder: 'Stand farther away, or add a small step toward the far side as you press.'
   },
   {
     id: 'skater-hop', anim: 'skater-hop', name: 'Skater hops', tag: 'Lateral power and landing control',
+    target: 'the outer glute and quad you land on',
     equip: 'Clear floor', rest: 75,
     why: 'Skating and ball hockey cutting are one-leg-to-the-other movements. This builds the push-off and the ability to absorb force on one leg, which is where knee and groin problems often start.',
     setup: [
@@ -148,6 +155,7 @@ window.EX = [
   },
   {
     id: 'kb-swing', anim: 'kb-swing', name: 'Kettlebell swing', tag: 'Hip snap for sprint power',
+    target: 'your glutes and hamstrings',
     equip: 'Kettlebell', rest: 75,
     why: 'The swing is a hip hinge done fast. It trains the glutes and hamstrings to extend the hip explosively, the same job they do when you accelerate.',
     setup: [
@@ -170,6 +178,7 @@ window.EX = [
   },
   {
     id: 'db-reverse-lunge', anim: 'db-reverse-lunge', name: 'Dumbbell reverse lunge', tag: 'Single-leg strength, hips under control',
+    target: 'the glute and quad of your front leg',
     equip: 'Dumbbells', rest: 75,
     why: 'Single-leg strength carries over to skating and cutting far better than two-leg lifts. Reverse lunges are easier on the knees than forward lunges and also load the hip.',
     setup: [
@@ -189,7 +198,8 @@ window.EX = [
     harder: 'Add a 2-second pause at the bottom, or hold a kettlebell in a goblet position.'
   },
   {
-    id: 'leg-curl-machine', anim: 'leg-curl-machine', name: 'Leg curl machine (slow lowering)', tag: 'Hamstring strength for sprinting',
+    id: 'leg-curl-machine', anim: 'leg-curl-machine', name: 'Leg curl, 3 second lowering', tag: 'Hamstring strength for sprinting',
+    target: 'your hamstrings',
     equip: 'Leg curl machine', rest: 75,
     why: 'Strong hamstrings help you sprint and protect you when you decelerate. The slow lowering phase is where most of the strength and protective effect comes from.',
     setup: [
@@ -210,6 +220,7 @@ window.EX = [
   },
   {
     id: 'bike-sprints', anim: 'bike', name: 'Bike sprints', tag: 'Repeat sprint conditioning, 10 seconds',
+    target: 'your legs and lungs',
     equip: 'Stationary bike', rest: 0, timer: { work: 10, rest: 60 },
     why: 'Short, hard efforts with plenty of rest train the explosive, repeat-sprint energy system ball hockey leans on, without beating up your legs with running.',
     setup: [
@@ -229,7 +240,8 @@ window.EX = [
     harder: 'More rounds, or 15-second efforts with the same rest.'
   },
   {
-    id: 'lateral-walk-3', anim: 'lateral-walk', name: 'Mini-band lateral walks (working set)', tag: 'Outer hip strength',
+    id: 'lateral-walk-3', anim: 'lateral-walk', name: 'Heavy mini-band lateral walks', tag: 'Outer hip strength',
+    target: 'your outer glutes',
     equip: 'Mini band', rest: 60,
     why: 'These are the same walks you used in the warm-up, now taken to a real working set with more steps and a tighter band.',
     setup: ['Same setup as the warm-up version: band just above the knees or at the ankles, quarter squat, toes forward.', 'Use a tighter band or move it to your ankles so the last steps are hard.'],
@@ -243,6 +255,7 @@ window.EX = [
   /* ===================== DAY 2 ===================== */
   {
     id: 'med-ball-slam', anim: 'med-ball-slam', name: 'Med ball slam', tag: 'Full-body power',
+    target: 'your lats, abs and hips',
     equip: 'Med ball (dead-bounce if you have one)', rest: 75,
     why: 'The slam trains extension from toes to fingertips and then a fast hinge. It is a good way to build hard, fast whole-body force.',
     setup: [
@@ -262,6 +275,7 @@ window.EX = [
   },
   {
     id: 'sl-rdl', anim: 'sl-rdl', name: 'Single-leg Romanian deadlift', tag: 'Hamstrings, glutes and balance',
+    target: 'the hamstring and glute you stand on',
     equip: 'Kettlebell or dumbbell', rest: 75,
     why: 'Skating is a single-leg movement. This builds the hinge strength and balance of one leg at a time and trains the hip to stay level.',
     setup: [
@@ -282,6 +296,7 @@ window.EX = [
   },
   {
     id: 'cossack-squat', anim: 'cossack-squat', name: 'Cossack squat', tag: 'Inner thigh length and lateral strength',
+    target: 'your inner thigh and glute',
     equip: 'Kettlebell (optional)', rest: 60,
     why: 'Lateral strength and adductor length matter for skating and cutting. This loads one leg deeply while the other straight leg stretches the inner thigh.',
     setup: [
@@ -302,6 +317,7 @@ window.EX = [
   },
   {
     id: 'band-bridge-db', anim: 'band-bridge-db', name: 'Banded glute bridge with dumbbell', tag: 'Glute strength with outward tension',
+    target: 'your glutes',
     equip: 'Mini band, dumbbell', rest: 60,
     why: 'Bridges load the glutes safely at the angle you use when you extend the hip. The band forces the outer glutes to work to keep your knees from caving.',
     setup: [
@@ -322,6 +338,7 @@ window.EX = [
   },
   {
     id: 'chest-press-machine', anim: 'chest-press-machine', name: 'Chest press machine', tag: 'Pressing strength, shoulder-friendly',
+    target: 'your chest and triceps',
     equip: 'Chest press machine', rest: 75,
     why: 'Hockey players lose upper-body pressing strength quickly, and it helps in contact and puck battles. The machine lets you train hard with little setup.',
     setup: [
@@ -342,6 +359,7 @@ window.EX = [
   },
   {
     id: 'db-row', anim: 'db-row', name: 'Single-arm dumbbell row', tag: 'Back strength to balance the press',
+    target: 'your lats and mid-back',
     equip: 'Dumbbell, bench or rack', rest: 60,
     why: 'Pulling work balances the press and keeps your shoulders healthy and your posture upright after a day of desk work.',
     setup: [
@@ -362,6 +380,7 @@ window.EX = [
   },
   {
     id: 'copenhagen', anim: 'copenhagen-plank', name: 'Copenhagen plank', tag: 'Adductor strength, groin protection',
+    target: 'the inner thigh of your top leg',
     equip: 'Bench or sturdy platform', rest: 60,
     why: 'Groin strains are common in hockey. Research on ice hockey players links lower hip adductor strength with later strains, and the Copenhagen exercise is one of the best-supported ways to build that strength.',
     setup: [
@@ -383,6 +402,7 @@ window.EX = [
   },
   {
     id: 'pallof-press', anim: 'pallof-press', name: 'Band Pallof press', tag: 'Anti-rotation core strength',
+    target: 'your obliques',
     equip: 'Long band, post or rack', rest: 45,
     why: 'Your core mostly works to stop unwanted twisting, not to create it. The Pallof press trains exactly that, and it carries over to stable shooting and contact.',
     setup: [
@@ -403,6 +423,7 @@ window.EX = [
   },
   {
     id: 'rower-intervals', anim: 'rower', name: 'Rower intervals', tag: 'Hard 20-second efforts',
+    target: 'your legs, back and lungs',
     equip: 'Rowing machine', rest: 0, timer: { work: 20, rest: 40 },
     why: 'Rowing gives you high-power conditioning that loads legs, hips and back with no pounding on your joints.',
     setup: [
@@ -425,6 +446,7 @@ window.EX = [
   /* ===================== DAY 3 ===================== */
   {
     id: 'broad-jump', anim: 'broad-jump', name: 'Broad jump', tag: 'Horizontal power and landing',
+    target: 'your hips and quads',
     equip: 'Clear floor, 12+ feet', rest: 75,
     why: 'Forward and lateral acceleration both start with powerful hip extension. The broad jump trains that in a simple movement you can measure.',
     setup: [
@@ -446,6 +468,7 @@ window.EX = [
   },
   {
     id: 'lateral-shuffle', anim: 'lateral-shuffle', name: 'Banded lateral shuffle', tag: 'Fast feet with outward tension',
+    target: 'your outer glutes and quads',
     equip: 'Mini band', rest: 60,
     why: 'Fast sideways movement in a low stance is the core of defending and cutting. The band keeps the outer hips fired up the whole time.',
     setup: [
@@ -465,6 +488,7 @@ window.EX = [
   },
   {
     id: 'goblet-squat', anim: 'goblet-squat', name: 'Goblet squat', tag: 'Leg strength with an upright torso',
+    target: 'your quads and glutes',
     equip: 'Kettlebell', rest: 75,
     why: 'Holding the bell in front keeps your chest up and lets you sit deep. It builds leg and hip strength and also practices a good squat pattern.',
     setup: [
@@ -484,6 +508,7 @@ window.EX = [
   },
   {
     id: 'ball-ham-curl', anim: 'ball-ham-curl', name: 'Stability ball hamstring curl', tag: 'Hamstrings and glutes together',
+    target: 'your hamstrings and glutes',
     equip: 'Full yoga ball', rest: 60,
     why: 'This strengthens the hamstrings while the glutes hold your hips up. That combination is what protects you when you sprint and decelerate.',
     setup: [
@@ -503,6 +528,7 @@ window.EX = [
   },
   {
     id: 'half-ball-reach', anim: 'half-ball-reach', name: 'Half-ball single-leg reach', tag: 'Balance and ankle stability',
+    target: 'your foot, ankle and standing hip',
     equip: 'Half yoga ball', rest: 45,
     why: 'The ankles and small hip muscles stabilize you on every stride. Training them on an unstable surface helps you stay balanced when you get bumped or turn quickly.',
     setup: [
@@ -522,6 +548,7 @@ window.EX = [
   },
   {
     id: 'bike-intervals', anim: 'bike', name: 'Bike intervals', tag: '30-second hard efforts',
+    target: 'your legs and lungs',
     equip: 'Stationary bike', rest: 0, timer: { work: 30, rest: 60 },
     why: 'Thirty-second hard efforts with a minute of rest build your capacity to repeat hard shifts, which is what you notice when you feel gassed late in games.',
     setup: [
@@ -542,72 +569,81 @@ window.EX = [
   }
 ];
 
-/* Weekly plan. Each item: id, rx = [w1-2, w3-4, w5-6], optional note. */
-window.DAYS = [
-  {
-    id: 'd1', name: 'Day 1', title: 'Power and lateral', focus: 'Explosive rotation, single-leg strength, lateral hips',
-    items: [
-      { id: 'med-ball-rot-throw', rx: ['3 × 5 / side', '3 × 6 / side', '4 × 6 / side'] },
-      { id: 'skater-hop', rx: ['3 × 4 / side', '3 × 6 / side', '3 × 6 / side'] },
-      { id: 'kb-swing', rx: ['4 × 8', '4 × 10', '5 × 10'] },
-      { id: 'db-reverse-lunge', rx: ['3 × 6 / side', '3 × 8 / side', '4 × 8 / side'] },
-      { id: 'lateral-walk-3', rx: ['3 × 12 steps each way', '3 × 12 steps each way', '3 × 15 steps each way'] },
-      { id: 'leg-curl-machine', rx: ['3 × 8 (3 s down)', '3 × 8 (3 s down)', '4 × 8 (3 s down)'] },
-      { id: 'bike-sprints', rx: ['6 rounds of 10 s on, 60 s off', '8 rounds of 10 s on, 60 s off', '10 rounds of 10 s on, 60 s off'], rounds: [6, 8, 10] }
-    ],
-    inSeason: ['med-ball-rot-throw', 'skater-hop', 'kb-swing', 'db-reverse-lunge', 'lateral-walk-3', 'leg-curl-machine']
-  },
-  {
-    id: 'd2', name: 'Day 2', title: 'Strength and hips', focus: 'Posterior chain, adductors, core, upper body',
-    items: [
-      { id: 'med-ball-slam', rx: ['3 × 5', '3 × 6', '4 × 6'] },
-      { id: 'sl-rdl', rx: ['3 × 6 / side', '3 × 8 / side', '4 × 8 / side'] },
-      { id: 'cossack-squat', rx: ['3 × 5 / side', '3 × 6 / side', '3 × 8 / side'] },
-      { id: 'band-bridge-db', rx: ['3 × 10', '3 × 10', '4 × 10'] },
-      { id: 'chest-press-machine', rx: ['3 × 8', '3 × 8', '4 × 8'] },
-      { id: 'db-row', rx: ['3 × 8 / side', '3 × 8 / side', '4 × 8 / side'] },
-      { id: 'copenhagen', rx: ['3 × 15 s / side', '3 × 20 s / side', '3 × 25 s / side'] },
-      { id: 'pallof-press', rx: ['3 × 10 / side', '3 × 10 / side', '3 × 12 / side'] },
-      { id: 'rower-intervals', rx: ['8 rounds of 20 s on, 40 s off', '10 rounds of 20 s on, 40 s off', '12 rounds of 20 s on, 40 s off'], rounds: [8, 10, 12] }
-    ],
-    inSeason: []
-  },
-  {
-    id: 'd3', name: 'Day 3', title: 'Speed and conditioning', focus: 'Jumping, fast feet, hamstrings, balance, repeat efforts',
-    items: [
-      { id: 'broad-jump', rx: ['3 × 4', '3 × 5', '4 × 5'] },
-      { id: 'lateral-shuffle', rx: ['4 × 6 steps each way', '4 × 6 steps each way', '5 × 6 steps each way'] },
-      { id: 'goblet-squat', rx: ['3 × 8', '3 × 8', '4 × 8'] },
-      { id: 'ball-ham-curl', rx: ['3 × 8', '3 × 10', '3 × 10'] },
-      { id: 'half-ball-reach', rx: ['2 × 6 / side', '2 × 8 / side', '3 × 8 / side'] },
-      { id: 'bike-intervals', rx: ['6 rounds of 30 s on, 60 s off', '8 rounds of 30 s on, 60 s off', '10 rounds of 30 s on, 60 s off'], rounds: [6, 8, 10] }
-    ],
-    inSeason: ['broad-jump', 'lateral-shuffle', 'ball-ham-curl'],
-    inSeasonExtra: [{ id: 'copenhagen', rx: ['3 × 15 s / side', '3 × 20 s / side', '3 × 25 s / side'] }]
-  }
-];
+/* Weekly plan. Each item has three prescriptions: weeks 1-2, weeks 3-4, weeks 5-6.
+   R = sets of reps, H = timed holds (seconds, per side or not), I = interval rounds. */
+(function () {
+  const R = (sets, reps) => ({ sets, reps });
+  const H = (sets, hold, side) => ({ sets, hold, side: !!side });
+  const I = rounds => ({ rounds });
 
-window.WARMUP = {
-  id: 'wu', name: 'Warm-up', title: 'Every session, 8 minutes', focus: 'Prep the hips before anything heavy',
-  items: [
-    { id: 'foam-roll', rx: ['60 s per side', '60 s per side', '60 s per side'] },
-    { id: 'hip-flexor-stretch', rx: ['2 × 30 s / side', '2 × 30 s / side', '2 × 30 s / side'] },
-    { id: 'hip-90-90', rx: ['8 / side', '8 / side', '8 / side'] },
-    { id: 'lateral-walk', rx: ['2 × 10 steps each way', '2 × 10 steps each way', '2 × 10 steps each way'] },
-    { id: 'glute-bridge-march', rx: ['2 × 10', '2 × 10', '2 × 10'] }
-  ]
-};
+  window.DAYS = [
+    {
+      id: 'd1', name: 'Day 1', title: 'Power and lateral', focus: 'Explosive rotation, single-leg strength, lateral hips', mins: 50,
+      items: [
+        { id: 'band-rotation', p: [R(3, '5 / side'), R(3, '6 / side'), R(4, '6 / side')] },
+        { id: 'skater-hop', p: [R(3, '4 / side'), R(3, '6 / side'), R(3, '6 / side')] },
+        { id: 'kb-swing', p: [R(4, '8'), R(4, '10'), R(5, '10')] },
+        { id: 'db-reverse-lunge', p: [R(3, '6 / side'), R(3, '8 / side'), R(4, '8 / side')] },
+        { id: 'lateral-walk-3', p: [R(3, '12 steps each way'), R(3, '12 steps each way'), R(3, '15 steps each way')] },
+        { id: 'leg-curl-machine', p: [R(3, '8'), R(3, '8'), R(4, '8')] },
+        { id: 'bike-sprints', p: [I(6), I(8), I(10)] }
+      ],
+      inSeason: ['band-rotation', 'skater-hop', 'kb-swing', 'db-reverse-lunge', 'lateral-walk-3', 'leg-curl-machine']
+    },
+    {
+      id: 'd2', name: 'Day 2', title: 'Strength and hips', focus: 'Posterior chain, adductors, core, upper body', mins: 55,
+      items: [
+        { id: 'med-ball-slam', p: [R(3, '5'), R(3, '6'), R(4, '6')] },
+        { id: 'sl-rdl', p: [R(3, '6 / side'), R(3, '8 / side'), R(4, '8 / side')] },
+        { id: 'cossack-squat', p: [R(3, '5 / side'), R(3, '6 / side'), R(3, '8 / side')] },
+        { id: 'band-bridge-db', p: [R(3, '10'), R(3, '10'), R(4, '10')] },
+        { id: 'chest-press-machine', p: [R(3, '8'), R(3, '8'), R(4, '8')] },
+        { id: 'db-row', p: [R(3, '8 / side'), R(3, '8 / side'), R(4, '8 / side')] },
+        { id: 'copenhagen', p: [H(3, 15, true), H(3, 20, true), H(3, 25, true)] },
+        { id: 'pallof-press', p: [R(3, '10 / side'), R(3, '10 / side'), R(3, '12 / side')] },
+        { id: 'rower-intervals', p: [I(8), I(10), I(12)] }
+      ],
+      inSeason: []
+    },
+    {
+      id: 'd3', name: 'Day 3', title: 'Speed and conditioning', focus: 'Jumping, fast feet, hamstrings, balance, repeat efforts', mins: 45,
+      items: [
+        { id: 'broad-jump', p: [R(3, '4'), R(3, '5'), R(4, '5')] },
+        { id: 'lateral-shuffle', p: [R(4, '6 steps each way'), R(4, '6 steps each way'), R(5, '6 steps each way')] },
+        { id: 'goblet-squat', p: [R(3, '8'), R(3, '8'), R(4, '8')] },
+        { id: 'ball-ham-curl', p: [R(3, '8'), R(3, '10'), R(3, '10')] },
+        { id: 'half-ball-reach', p: [R(2, '6 / side'), R(2, '8 / side'), R(3, '8 / side')] },
+        { id: 'bike-intervals', p: [I(6), I(8), I(10)] }
+      ],
+      inSeason: ['broad-jump', 'lateral-shuffle', 'ball-ham-curl'],
+      inSeasonExtra: [{ id: 'copenhagen', p: [H(3, 15, true), H(3, 20, true), H(3, 25, true)] }]
+    }
+  ];
 
-window.SOURCES = [
-  ['Hip strength and flexibility vs. adductor strains in NHL players (Am J Sports Med, 2001)', 'https://pubmed.ncbi.nlm.nih.gov/11292035/'],
-  ['Copenhagen adduction exercise and eccentric strength (BJSM editorial, 2021)', 'https://bjsm.bmj.com/content/early/2021/02/23/bjsports-2020-103564'],
-  ['Large eccentric strength increase with the Copenhagen adduction exercise (RCT)', 'https://pubmed.ncbi.nlm.nih.gov/26589483/'],
-  ['Adductor muscle strains in sport (Sports Med, 2002)', 'https://pubmed.ncbi.nlm.nih.gov/11929360/'],
-  ['Hip and groin injury prevention for ice hockey players (study protocol)', 'https://zenodo.org/records/4326634'],
-  ['University Hospitals: off-ice training for hockey speed and strength', 'https://www.uhhospitals.org/blog/articles/2025/12/want-to-boost-hockey-speed-strength-prioritize-off-ice-training'],
-  ['STACK: Medicine ball training for hockey players', 'https://www.stack.com/?p=191521'],
-  ['StrongFirst: swings and get-ups for hockey training', 'https://www.strongfirst.com/the-power-of-swings-and-getups-in-professional-hockey/'],
-  ['STACK: Hockey conditioning with high-intensity bike intervals', 'https://www.stack.com/?p=121583'],
-  ['Training & Conditioning: Michael Boyle on preseason hockey conditioning', 'https://training-conditioning.com/article/before-the-puck-drops'],
-  ['Breaking Muscle: abductors and adductors for hockey, including in-season frequency', 'https://breakingmuscle.com/how-to-strengthen-the-abductors-and-adductors-for-hockey/']
-];
+  window.WARMUP = {
+    id: 'wu', name: 'Warm-up', title: 'Warm-up', focus: 'Eight minutes to open the hips before anything heavy', mins: 8,
+    items: [
+      { id: 'foam-roll', p: [H(1, 60, true), H(1, 60, true), H(1, 60, true)] },
+      { id: 'hip-flexor-stretch', p: [H(2, 30, true), H(2, 30, true), H(2, 30, true)] },
+      { id: 'hip-90-90', p: [R(1, '8 / side'), R(1, '8 / side'), R(1, '8 / side')] },
+      { id: 'lateral-walk', p: [R(2, '10 steps each way'), R(2, '10 steps each way'), R(2, '10 steps each way')] },
+      { id: 'glute-bridge-march', p: [R(2, '10'), R(2, '10'), R(2, '10')] }
+    ]
+  };
+
+  window.SOURCES = [
+    ['Hip strength and flexibility vs. adductor strains in NHL players (Am J Sports Med, 2001)', 'https://pubmed.ncbi.nlm.nih.gov/11292035/'],
+    ['Copenhagen adduction exercise and eccentric strength (BJSM editorial, 2021)', 'https://bjsm.bmj.com/content/early/2021/02/23/bjsports-2020-103564'],
+    ['Large eccentric strength increase with the Copenhagen adduction exercise (RCT)', 'https://pubmed.ncbi.nlm.nih.gov/26589483/'],
+    ['Adductor muscle strains in sport (Sports Med, 2002)', 'https://pubmed.ncbi.nlm.nih.gov/11929360/'],
+    ['Hip and groin injury prevention for ice hockey players (study protocol)', 'https://zenodo.org/records/4326634'],
+    ['University Hospitals: off-ice training for hockey speed and strength', 'https://www.uhhospitals.org/blog/articles/2025/12/want-to-boost-hockey-speed-strength-prioritize-off-ice-training'],
+    ['STACK: resistance bands for rotational strength and speed', 'https://www.stack.com/?p=313752'],
+    ['STACK: rotational power and choosing the resistance', 'https://www.stack.com/?p=165835'],
+    ['STACK: medicine ball training for hockey players', 'https://www.stack.com/?p=191521'],
+    ['StrongFirst: swings and get-ups for hockey training', 'https://www.strongfirst.com/the-power-of-swings-and-getups-in-professional-hockey/'],
+    ['STACK: hockey conditioning with high-intensity bike intervals', 'https://www.stack.com/?p=121583'],
+    ['Training & Conditioning: Michael Boyle on preseason hockey conditioning', 'https://training-conditioning.com/article/before-the-puck-drops'],
+    ['Breaking Muscle: abductors and adductors for hockey, including in-season frequency', 'https://breakingmuscle.com/how-to-strengthen-the-abductors-and-adductors-for-hockey/']
+  ];
+})();

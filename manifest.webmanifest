@@ -1,13 +1,13 @@
 {
-  "name": "Ball Hockey Training",
+  "name": "Hockey Prep",
   "short_name": "Hockey Prep",
-  "description": "Band, hip and power training for ball hockey with animated exercise demos.",
+  "description": "A band, hip and power training plan for ball hockey, with a guided workout mode and moving demos.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1118",
-  "theme_color": "#0b1118",
+  "background_color": "#1747d1",
+  "theme_color": "#1747d1",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

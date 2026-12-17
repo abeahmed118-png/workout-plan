@@ -1,18 +1,28 @@
-# Ball Hockey Training
+# Hockey Prep
 
-Band, hip and power training plan for ball hockey, with animated exercise demos, a set tracker, a rest timer and an interval timer. Static web app, no build step.
+A band, hip and power training plan for ball hockey. It runs as an installable web app with no build step.
+
+- **Guided workout.** One move at a time, with a moving demo, the sets and reps for your week, a rest clock, and timers for holds and intervals.
+- **Three sessions and a warm-up.** Sets and reps step up across weeks 1–2, 3–4 and 5–6. An in-season mode drops to two sessions.
+- **Coaching for every move.** Set-up, how to do it, what you should feel, common mistakes, and easier or harder versions.
+- **Works offline** once it is on your home screen. Progress is stored on the device only.
 
 ## Live site
-With GitHub Pages serving the `main` branch from the root folder, the app is at:
 https://abeahmed118-png.github.io/workout-plan/
 
-To check or switch it on: repo Settings > Pages > Deploy from a branch > `main` / root.
+Served by GitHub Pages from the `main` branch, root folder (repo Settings > Pages).
 
-## Add to your home screen
-- iPhone: open the link in Safari > Share > Add to Home Screen.
-- Android: open in Chrome > menu > Install app.
+## Add it to your home screen
+- iPhone: open the link in Safari, tap Share, then Add to Home Screen.
+- Android: open it in Chrome, open the menu, then Install app.
 
-Progress (sets, loads, week) is stored on the device only.
+## Files
+- `index.html`, `styles.css`, `app.js`: the app.
+- `data.js`: the exercises and the weekly plan. Edit this to change the programme.
+- `engine.js`, `anims.js`: the figure animations.
+- `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/`: offline support and install details.
+
+The typeface is Archivo, used under the SIL Open Font License.
 
 ## History
-This replaces the earlier "Hockey Peak Plan" single-page app. That version is still in the git history (commit 634d5f1).
+This replaced the earlier "Hockey Peak Plan" single-page app, which is still in the git history (commit 634d5f1).
