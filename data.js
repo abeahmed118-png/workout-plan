@@ -566,6 +566,114 @@ window.EX = [
     avoid: ['Starting too hard and fading badly.', 'Resistance so low you are just spinning.', 'Skipping the cool-down.', 'Cutting the rest short.'],
     easier: 'Fewer rounds, or 20 seconds hard.',
     harder: 'More rounds, or 40 seconds hard with the same rest.'
+  },
+
+  /* ===================== DAILY ===================== */
+  {
+    id: 'hip-90-90-liftoff', anim: 'hip-90-90-liftoff', name: '90/90 lift-offs', tag: 'Own the end of your hip rotation',
+    target: 'the back of the hip you are lifting from',
+    equip: 'Floor', rest: 0,
+    why: 'The switches take your hip through its rotation. Lift-offs make you hold the end of that range with your own muscle, which is what carries over to cutting and stride recovery. Turning the thigh inward is usually the first direction to go when you sit a lot.',
+    setup: [
+      'Sit in the 90/90 position: front shin across in front of you, back knee out to the side with that shin pointing behind you.',
+      'Sit tall. Rest your hands on the floor beside you, or on your front knee.',
+      'Lean slightly toward the front leg so there is no weight on the back foot.'
+    ],
+    steps: [
+      'Keep the back knee on the floor and lift the back foot a few centimetres by turning the hip.',
+      'Hold for 2 seconds. Stay tall and keep breathing.',
+      'Lower the foot slowly.',
+      'Do 6 on one side, then switch your legs over and repeat.'
+    ],
+    feel: ['A strong, almost cramping effort deep in the side and back of that hip.', 'The lift is small. If the foot barely leaves the floor, trying hard for 2 seconds still counts.'],
+    avoid: ['Leaning your body far away to fake a higher lift.', 'Lifting the knee instead of the foot.', 'Holding your breath.', 'Pushing through a pinch at the front of the hip. Ease off and sit on a cushion.'],
+    easier: 'Lean back onto your hands and hold for 1 second.',
+    harder: 'Take your hands off the floor and hold for 5 seconds.'
+  },
+  {
+    id: 'worlds-greatest', anim: 'worlds-greatest', name: 'Lunge and reach', tag: 'Hip flexor, inner thigh and upper back in one',
+    target: 'the front of your back hip and across your upper back',
+    equip: 'Floor', rest: 0,
+    why: 'Coaches often call this the world\'s greatest stretch. One move opens the front of the hip, the inner thigh and the upper back, and the rotation at the end is the part that shooting and passing draw on.',
+    setup: [
+      'Start in a push-up position, hands under your shoulders.',
+      'Step your right foot up to the outside of your right hand, into a long lunge.',
+      'Keep the back leg straight and the back knee off the floor.'
+    ],
+    steps: [
+      'Sink your hips toward the floor. Both hands are on the floor inside the front foot.',
+      'Drop your right elbow toward the floor beside your front foot. Pause for a second.',
+      'Rotate your chest toward the front knee and reach the right arm to the ceiling. Let your eyes follow the hand. Pause for 2 seconds.',
+      'Bring the hand back down. That is one rep.',
+      'Do 5 on one side, then step back and switch legs.'
+    ],
+    feel: ['A stretch through the front of the back hip and the inner thigh of the front leg.', 'The turn coming from your upper and middle back, not from your lower back.'],
+    avoid: ['Letting the hips lift as you rotate.', 'The front heel coming off the floor.', 'Twisting from the lower back.', 'Rushing between the positions.'],
+    easier: 'Rest the back knee on the floor.',
+    harder: 'Hold each position for 3 seconds.'
+  },
+  {
+    id: 'adductor-rockback', anim: 'adductor-rockback', name: 'Adductor rock-backs', tag: 'Length for the inner thigh',
+    target: 'the inner thigh of your straight leg',
+    equip: 'Floor', rest: 0,
+    why: 'Lateral pushes and wide stops load the inner thigh while it is long. Rocking back takes it through that length under your own control. It is the gentle daily partner to the Copenhagen plank on Day 2.',
+    setup: [
+      'Get on your hands and knees, hands under your shoulders.',
+      'Straighten one leg directly out to the side. Foot flat, toes pointing forward.',
+      'Flatten your back.'
+    ],
+    steps: [
+      'Rock your hips back toward the heel of the kneeling leg.',
+      'Stop when the inner thigh of the straight leg is stretched, or when your lower back starts to round.',
+      'Pause for 1 to 2 seconds.',
+      'Rock forward to the start. Do 8, then switch legs.'
+    ],
+    feel: ['A stretch along the inner thigh of the straight leg.', 'Nothing sharp in the groin. If there is, shorten the rock.'],
+    avoid: ['Rounding your lower back to get further back.', 'Bending the knee of the straight leg.', 'Bouncing at the end.', 'Pushing into sharp groin pain.'],
+    easier: 'Rock back only part of the way.',
+    harder: 'Pause for 3 seconds at the back of each rep.'
+  },
+  {
+    id: 'band-ham-raise', anim: 'band-ham-raise', name: 'Lying band hamstring raises', tag: 'Active length for the hamstrings',
+    target: 'the back of your raised thigh',
+    equip: 'Long band, or a belt or towel', rest: 0,
+    why: 'Lifting the leg yourself and then letting the band add a little trains the hamstring to lengthen while the front of the hip does the work. That combination is what a long, quick stride uses.',
+    setup: [
+      'Lie on your back with both legs straight.',
+      'Loop a long band around the arch of one foot and hold the ends in both hands.',
+      'Keep the other leg flat on the floor.'
+    ],
+    steps: [
+      'With the knee straight, raise the banded leg as high as you can using the leg itself.',
+      'Use the band to draw it a little further. Hold for 2 seconds.',
+      'Lower the leg slowly to the floor.',
+      'Do 10, then switch legs.'
+    ],
+    feel: ['A stretch down the back of the raised thigh and behind the knee.', 'The front of that hip working to lift the leg.'],
+    avoid: ['Bending the knee to get the leg higher.', 'The resting leg lifting or rolling outward.', 'Yanking on the band.', 'Your lower back peeling off the floor.'],
+    easier: 'Bend the resting leg and put that foot flat on the floor.',
+    harder: 'Take 3 seconds to lower, and use the band as little as you can.'
+  },
+  {
+    id: 'band-march', anim: 'band-march', name: 'Banded march', tag: 'Strength for the hip flexors',
+    target: 'the front of your lifted hip',
+    equip: 'Mini band', rest: 0,
+    why: 'Hip flexors that feel tight from sitting are often weak as well. Strengthening them in the lifted position helps your knee drive and how fast your leg recovers between strides.',
+    setup: [
+      'Loop a mini band around both feet, across the arches.',
+      'Stand tall beside a wall in case you need it for balance.',
+      'Pull your ribs down and squeeze the glute of the leg you will stand on.'
+    ],
+    steps: [
+      'Drive one knee up to hip height against the band, toes pulled up.',
+      'Hold for 2 seconds without leaning back.',
+      'Lower with control and switch legs.',
+      'Alternate until you have done 8 on each side.'
+    ],
+    feel: ['The crease at the front of the lifted hip working hard.', 'The glute of the standing leg keeping you tall.'],
+    avoid: ['Leaning back to get the knee higher.', 'The standing hip sagging out to the side.', 'Rushing the reps.', 'Letting your toes drop so the band slips off.'],
+    easier: 'Drop the band and keep a hand on the wall.',
+    harder: 'Hold each lift for 5 seconds.'
   }
 ];
 
@@ -631,6 +739,21 @@ window.EX = [
     ]
   };
 
+  /* A short at-home session for the days you are not in the gym: active mobility first, then band activation. */
+  const same = r => [r, r, r];
+  window.DAILY = {
+    id: 'daily', name: 'Daily', title: 'Daily hips', focus: 'Nine minutes at home with a band, for the days you are not in the gym', mins: 9,
+    items: [
+      { id: 'hip-90-90', p: same(R(1, '8 / side')) },
+      { id: 'hip-90-90-liftoff', p: same(R(1, '6 / side')) },
+      { id: 'worlds-greatest', p: same(R(1, '5 / side')) },
+      { id: 'adductor-rockback', p: same(R(1, '8 / side')) },
+      { id: 'band-ham-raise', p: same(R(1, '10 / side')) },
+      { id: 'band-march', p: same(R(1, '8 / side')) },
+      { id: 'glute-bridge-march', p: same(R(1, '10')) }
+    ]
+  };
+
   window.SOURCES = [
     ['Hip strength and flexibility vs. adductor strains in NHL players (Am J Sports Med, 2001)', 'https://pubmed.ncbi.nlm.nih.gov/11292035/'],
     ['Copenhagen adduction exercise and eccentric strength (BJSM editorial, 2021)', 'https://bjsm.bmj.com/content/early/2021/02/23/bjsports-2020-103564'],
@@ -644,6 +767,11 @@ window.EX = [
     ['StrongFirst: swings and get-ups for hockey training', 'https://www.strongfirst.com/the-power-of-swings-and-getups-in-professional-hockey/'],
     ['STACK: hockey conditioning with high-intensity bike intervals', 'https://www.stack.com/?p=121583'],
     ['Training & Conditioning: Michael Boyle on preseason hockey conditioning', 'https://training-conditioning.com/article/before-the-puck-drops'],
-    ['Breaking Muscle: abductors and adductors for hockey, including in-season frequency', 'https://breakingmuscle.com/how-to-strengthen-the-abductors-and-adductors-for-hockey/']
+    ['Breaking Muscle: abductors and adductors for hockey, including in-season frequency', 'https://breakingmuscle.com/how-to-strengthen-the-abductors-and-adductors-for-hockey/'],
+    ['StrengthLog: how often hockey players should lift in each part of the year', 'https://www.strengthlog.com/strength-training-for-hockey/'],
+    ['Stretching type, duration and range of motion (Int J Sports Med, 2018)', 'https://pubmed.ncbi.nlm.nih.gov/29506306/'],
+    ['Dr. Mat Frankel: mobility, activation, strength, in that order', 'https://drmatfrankel.mvt.so/'],
+    ['Don Zerio (@plyogolfpt): mobility and rotational power', 'https://www.instagram.com/plyogolfpt/'],
+    ['Kaylee Weaver (@kaylee_runlifts): strength and conditioning', 'https://www.chiseled-life.com/kaylee-weaver']
   ];
 })();

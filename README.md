@@ -4,6 +4,7 @@ A band, hip and power training plan for ball hockey. It runs as an installable w
 
 - **Guided workout.** One move at a time, with a moving demo, the sets and reps for your week, a rest clock, and timers for holds and intervals.
 - **Three sessions and a warm-up.** Sets and reps step up across weeks 1–2, 3–4 and 5–6. An in-season mode drops to two sessions.
+- **Daily hips.** A nine-minute at-home session with a band for the days between gym sessions: active mobility first, then band activation.
 - **Coaching for every move.** Set-up, how to do it, what you should feel, common mistakes, and easier or harder versions.
 - **Works offline** once it is on your home screen. Progress is stored on the device only.
 
