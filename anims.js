@@ -611,5 +611,21 @@
     };
   })();
 
+  (function () {
+    const pose = (lead, sx) => lead === 'l-up' ? { la: [232, 48], lf: -10, ra: [166, 16], rf: 70, lw: [-20, -18], rw: [24, -14], sx }
+      : lead === 'l-down' ? { la: [208, 4], lf: 0, ra: [172, 42], rf: 60, lw: [-6, -30], rw: [12, -28], sx }
+        : lead === 'r-up' ? { ra: [230, 48], rf: -10, la: [168, 16], lf: 70, lw: [24, -14], rw: [-20, -18], sx }
+          : { ra: [206, 4], rf: 0, la: [174, 42], lf: 60, lw: [12, -28], rw: [-6, -30], sx };
+    const k = (lead, sx, cap) => Object.assign(pose(lead, sx), { d: 0.15, hold: 0, e: 'lin', cap });
+    A['run'] = {
+      view: 'side', hl: ['legs'], scroll: 40, wrap: true,
+      base: { hx: 200, hh: 103, t: 9, hd: -4, lk: [1, 0.2], rk: [1, 0.2], lel: [-1, -0.3], rel: [-1, -0.3] },
+      keys: [
+        k('l-up', 0, 'Run tall and fast, at a pace you could hold for about a minute'),
+        k('l-down', -10), k('r-up', -20, 'Relaxed shoulders, quick feet under your hips'), k('r-down', -30), k('l-up', -40)
+      ]
+    };
+  })();
+
   window.ANIMS = A;
 })();

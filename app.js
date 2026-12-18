@@ -3,12 +3,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
   const EXMAP = {}; window.EX.forEach(e => { EXMAP[e.id] = e; });
-  const PHASES = ['learn the moves', 'build load', 'peak volume'];
-  const PHASE_TIPS = [
-    'Use the low end of every range and leave 2 or 3 reps in the tank. Band presses, hops, jumps and swings stay crisp and fast.',
-    'Add weight on the strength lifts once every set looks clean. Keep the power moves fast, and end a set the moment you slow down.',
-    'Top volume. Strength lifts are hard but controlled, with 1 or 2 reps left. After week 6, repeat the block or switch to in-season.'
-  ];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- storage ---------- */
@@ -23,31 +18,56 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage blocked */ } }
   function pad(n) { return String(n).padStart(2, '0'); }
   function dkey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function todayKey() { return dkey(new Date()); }
+  function todayKey() { return window.__today || dkey(new Date()); }
   function parseKey(k) { const p = k.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
-  function weekNum() { const ms = parseKey(todayKey()) - parseKey(S.start); return Math.max(1, Math.floor(Math.round(ms / 864e5) / 7) + 1); }
-  function phaseIdx() { const w = weekNum(); return w <= 2 ? 0 : w <= 4 ? 1 : 2; }
-  function setWeek(n) { n = Math.max(1, n); const d = parseKey(todayKey()); d.setDate(d.getDate() - (n - 1) * 7); S.start = dkey(d); save(); }
+  function addDays(k, n) { const d = parseKey(k); d.setDate(d.getDate() + n); return dkey(d); }
+  function daysTo(k) { return Math.round((parseKey(k) - parseKey(todayKey())) / 864e5); }
+  function fmtDay(k) { const p = k.split('-').map(Number); return MONTHS[p[1] - 1] + ' ' + p[2]; }
+  /* The season calendar decides the sets, the number of gym days and the rest days. */
+  function phaseAt(k) {
+    const s = window.SEASON;
+    for (let i = 0; i < s.phases.length; i++) {
+      if (k <= s.phases[i].to) return Object.assign({ i, from: i ? addDays(s.phases[i - 1].to, 1) : s.start }, s.phases[i]);
+    }
+    return Object.assign({ i: -1, from: addDays(s.phases[s.phases.length - 1].to, 1) }, s.after);
+  }
+  function curPhase() { return phaseAt(todayKey()); }
+  function twoDay() { return !!curPhase().two || S.season === 'in'; }
+  function countdown() {
+    const a = daysTo(window.SEASON.tryout), b = daysTo(window.SEASON.tournament);
+    if (a > 0) return a + (a === 1 ? ' day' : ' days') + ' to tryouts';
+    if (a === 0) return 'Tryouts today';
+    if (b > 0) return b + (b === 1 ? ' day' : ' days') + ' to the tournament';
+    if (b === 0) return 'Tournament today';
+    return 'Season done';
+  }
   function mondayKey() { const d = parseKey(todayKey()); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dkey(d); }
   function doneThisWeek(dayId) { const m = mondayKey(); return Object.keys(S.done).some(k => k >= m && S.done[k].indexOf(dayId) >= 0); }
   function doneToday(id) { return (S.done[todayKey()] || []).indexOf(id) >= 0; }
   function countThisWeek(id) { const m = mondayKey(); return Object.keys(S.done).filter(k => k >= m && S.done[k].indexOf(id) >= 0).length; }
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
   function mmss(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + pad(sec % 60); }
-  function weekLabel() { const w = weekNum(); return w <= 6 ? 'Week ' + w + ' of 6' : 'Week ' + w; }
 
   /* ---------- plan helpers ---------- */
   function dayById(id) { return id === 'wu' ? window.WARMUP : id === 'daily' ? window.DAILY : window.DAYS.find(d => d.id === id); }
   const solo = id => id === 'wu' || id === 'daily';
   function dayItems(day) {
-    if (S.season === 'in' && day.inSeason) {
+    let items = day.items;
+    if (twoDay() && day.inSeason) {
       const keep = day.inSeason || [];
-      return day.items.filter(i => keep.indexOf(i.id) >= 0).concat(day.inSeasonExtra || []);
+      items = day.items.filter(i => keep.indexOf(i.id) >= 0).concat(day.inSeasonExtra || []);
     }
-    return day.items;
+    if (curPhase().run) items = items.map(it => it.id === 'bike-intervals' ? Object.assign({}, it, { id: 'run-intervals' }) : it);
+    return items;
   }
-  function visibleDays() { return S.season === 'in' ? window.DAYS.filter(d => d.id !== 'd2') : window.DAYS; }
-  function rxOf(it) { return it.p[phaseIdx()]; }
+  function visibleDays() { return twoDay() ? window.DAYS.filter(d => d.id !== 'd2') : window.DAYS; }
+  function rxOf(it) {
+    const ph = curPhase(), r = it.p[ph.level];
+    if (!ph.half || it.fixed) return r;
+    const o = Object.assign({}, r);
+    if (o.rounds) o.rounds = Math.ceil(o.rounds / 2); else o.sets = Math.max(1, Math.ceil(o.sets / 2));
+    return o;
+  }
   function setCount(it) { const r = rxOf(it); return r.rounds ? 1 : r.sets; }
   function rxText(it) {
     const r = rxOf(it), ex = EXMAP[it.id];
@@ -64,7 +84,8 @@
   function dayMeta(d) {
     const n = dayItems(d).length;
     if (solo(d.id)) return n + ' moves, about ' + d.mins + ' minutes';
-    return n + ' moves, about ' + (S.season === 'in' ? Math.round(d.mins * 0.7 / 5) * 5 : d.mins) + ' minutes';
+    const f = (twoDay() ? 0.7 : 1) * (curPhase().half ? 0.65 : 1);
+    return n + ' moves, about ' + Math.max(15, Math.round(d.mins * f / 5) * 5) + ' minutes';
   }
   function setsKey(dayId, exId) { return todayKey() + '|' + dayId + '|' + exId; }
   function getSets(dayId, exId, n) { const a = S.sets[setsKey(dayId, exId)] || []; const out = []; for (let i = 0; i < n; i++) out.push(!!a[i]); return out; }
@@ -203,21 +224,25 @@
     const allDone = days.every(d => doneThisWeek(d.id));
     const next = days.find(d => !doneThisWeek(d.id)) || days[0];
     const resume = S.live && S.live.date === todayKey() && dayById(S.live.day) ? S.live : null;
-    const hero = resume ? dayById(resume.day) : next;
+    const ph = curPhase();
+    const restDay = !!ph.rest && !resume;
+    const hero = resume ? dayById(resume.day) : restDay ? window.DAILY : next;
     const first = dayItems(hero)[0];
-    let h = '<header class="rink top-home"><div class="toprow"><span class="wk">' + weekLabel() + '</span>' + marks(days) + '</div>';
-    h += '<h1 class="poster"><span class="dim">' + esc(hero.name) + '</span>' + esc(hero.title) + '</h1>';
+    let h = '<header class="rink top-home"><div class="toprow"><span class="wk">' + countdown() + '</span>' + marks(days) + '</div>';
+    h += '<h1 class="poster"><span class="dim">' + esc(restDay ? ph.name : hero.name) + '</span>' + esc(hero.title) + '</h1>';
     h += '<div class="stage" id="herostage" data-act="play" data-ex="' + first.id + '"></div>';
     h += '<p class="stagenote">First move: ' + esc(EXMAP[first.id].name.toLowerCase()) + '</p></header>';
     h += '<section class="pad">';
     if (resume) {
       h += '<p class="lede">You have a session in progress.</p>' + goLink('Resume ' + hero.name, '#/go/' + hero.id) +
         '<a class="plain" href="#/go/' + hero.id + '?new=1">Start it over</a>';
+    } else if (restDay) {
+      h += '<p class="lede">' + esc(ph.tip) + '</p>' + goLink(doneToday('daily') ? 'Run the daily hips again' : 'Start the daily hips', '#/go/daily');
     } else {
       h += '<p class="lede">' + (allDone ? 'Every session is done this week. Rest up, or run one again.' : esc(dayMeta(hero)) + ', after an 8 minute warm-up.') + '</p>' +
         goLink('Start ' + hero.name, '#/go/' + hero.id);
     }
-    if (!(resume && resume.day === 'daily')) h += '<a class="plain" href="#/go/daily">' + (doneToday('daily') ? 'Daily hips is done for today. Run it again' : 'Not a gym day? Do the ' + window.DAILY.mins + ' minute daily hips') + '</a>';
+    if (!restDay && !(resume && resume.day === 'daily')) h += '<a class="plain" href="#/go/daily">' + (doneToday('daily') ? 'Daily hips is done for today. Run it again' : 'Not a gym day? Do the ' + window.DAILY.mins + ' minute daily hips') + '</a>';
     h += '</section>';
     h += '<section><h2 class="pad-h">This week</h2><div class="roster">';
     days.forEach(d => {
@@ -228,10 +253,16 @@
     const nd = countThisWeek('daily');
     h += '<a class="rrow" href="#/day/daily"><span class="num">D</span><span class="rmid"><b>Daily hips</b><small>' + esc(dayMeta(window.DAILY)) + (nd ? ', ' + nd + ' this week' : '') + '</small></span><span class="state">' + (doneToday('daily') ? 'Done today' : '') + '</span><i class="mk' + (doneToday('daily') ? ' on' : '') + '"></i></a>';
     h += '<a class="rrow" href="#/day/wu"><span class="num">W</span><span class="rmid"><b>Warm-up only</b><small>' + esc(dayMeta(window.WARMUP)) + '</small></span></a></div></section>';
-    h += '<section class="pad plan"><h2>Your plan</h2><div class="stepper"><button data-act="weekdn" aria-label="Go back a week">−</button><p><b>' + weekLabel() + '</b>, ' + PHASES[phaseIdx()] + '</p><button data-act="weekup" aria-label="Go forward a week">+</button></div>';
-    h += '<p class="note">' + esc(PHASE_TIPS[phaseIdx()]) + '</p>';
-    h += '<div class="seg"><button class="' + (S.season === 'pre' ? 'on' : '') + '" data-act="season" data-v="pre" aria-pressed="' + (S.season === 'pre') + '">Pre-season, 3 days</button><button class="' + (S.season === 'in' ? 'on' : '') + '" data-act="season" data-v="in" aria-pressed="' + (S.season === 'in') + '">In-season, 2 days</button></div>';
-    if (S.season === 'in') h += '<p class="note">In-season keeps Day 1 and a shorter Day 3, with the adductor work moved across. Games supply the conditioning, so the bike and rower rounds are dropped.</p>';
+    const nextPh = ph.i >= 0 ? phaseAt(addDays(ph.to, 1)) : null;
+    h += '<section class="pad plan"><h2>Your season</h2><p class="lede"><b>' + esc(ph.name) + '</b>' + (ph.to ? (ph.from === ph.to ? ', today' : ', until ' + fmtDay(ph.to)) : '') + '</p>';
+    h += '<p class="note">' + esc(ph.tip) + '</p>';
+    if (nextPh) h += '<p class="note">Next: ' + esc(nextPh.name.toLowerCase()) + ', from ' + fmtDay(nextPh.from) + '.</p>';
+    h += '<a class="plain" href="#/guide">See the whole road to ' + fmtDay(window.SEASON.tournament) + '</a>';
+    if (ph.two) h += '<p class="note">This part of the season runs on two gym days: Day 1 and a shorter Day 3.</p>';
+    else {
+      h += '<div class="seg"><button class="' + (S.season === 'pre' ? 'on' : '') + '" data-act="season" data-v="pre" aria-pressed="' + (S.season === 'pre') + '">3 gym days</button><button class="' + (S.season === 'in' ? 'on' : '') + '" data-act="season" data-v="in" aria-pressed="' + (S.season === 'in') + '">2 gym days, game week</button></div>';
+      if (S.season === 'in') h += '<p class="note">A game week keeps Day 1 and a shorter Day 3, with the adductor work moved across. Games supply the conditioning, so the intervals are dropped.</p>';
+    }
     h += '</section>';
     return h;
   }
@@ -241,7 +272,7 @@
     const d = dayById(id); if (!d) return notFound();
     const items = dayItems(d);
     const isWu = id === 'wu', isSolo = solo(id);
-    let h = '<header class="rink top-sub"><a href="#/" class="back">Train</a><h1 class="poster sm">' + (isSolo ? '' : '<span class="dim">' + esc(d.name) + '</span>') + esc(d.title) + '</h1><p class="hsub">' + esc(d.focus) + '.' + (isSolo ? '' : ' ' + weekLabel() + ', ' + PHASES[phaseIdx()] + '.') + '</p></header>';
+    let h = '<header class="rink top-sub"><a href="#/" class="back">Train</a><h1 class="poster sm">' + (isSolo ? '' : '<span class="dim">' + esc(d.name) + '</span>') + esc(d.title) + '</h1><p class="hsub">' + esc(d.focus) + '.' + (isSolo ? '' : ' ' + esc(curPhase().name) + '.') + '</p></header>';
     const inProgress = S.live && S.live.day === id && S.live.date === todayKey();
     h += '<section class="pad">';
     if (inProgress) h += goLink('Resume where you left off', '#/go/' + id) + '<a class="plain" href="#/go/' + id + '?new=1">Start it over</a>';
@@ -275,14 +306,14 @@
   function exView(id, q) {
     const ex = EXMAP[id]; if (!ex) return notFound();
     const dayId = q.get('day'), day = dayId ? dayById(dayId) : null;
-    const it = day ? day.items.concat(day.inSeasonExtra || []).find(x => x.id === id) : null;
+    const it = day ? dayItems(day).concat(day.items, day.inSeasonExtra || []).find(x => x.id === id) : null;
     let h = '<header class="rink top-sub"><a href="' + (day ? '#/day/' + dayId : '#/library') + '" class="back">' + (day ? esc(day.name) : 'Moves') + '</a><h1 class="poster sm">' + esc(ex.name) + '</h1>';
     h += '<div class="stage" id="animsvg" data-act="play"></div><p class="cap" id="animcap"></p>';
     h += '<div class="stagectl"><button class="pill" data-act="play" id="playbtn">Pause</button><button class="pill' + (anim.slow ? ' on' : '') + '" data-act="slow" aria-pressed="' + anim.slow + '">Slow motion</button></div></header>';
     h += '<section class="pad">';
     if (it) {
       const r = rxOf(it);
-      h += '<p class="rxline"><b>' + esc(rxText(it)) + '</b>' + (ex.rest ? 'Rest ' + ex.rest + ' seconds between sets.' : (r.rounds ? 'Go all out on every round.' : 'No rest needed.')) + '</p>';
+      h += '<p class="rxline"><b>' + esc(rxText(it)) + '</b>' + (ex.rest ? 'Rest ' + ex.rest + ' seconds between sets.' : (r.rounds ? esc(ex.roundNote || 'Go all out on every round.') : 'No rest needed.')) + '</p>';
       if (r.rounds) h += goLink('Open the interval timer', '#/timer?work=' + ex.timer.work + '&rest=' + ex.timer.rest + '&rounds=' + r.rounds + '&ex=' + id, 'quiet');
     }
     h += '<p>' + esc(ex.why) + '</p><p class="note">You need: ' + esc(ex.equip.toLowerCase()) + '.' + (ex.from ? ' Drill from ' + esc(ex.from) + '.' : '') + '</p></section>';
@@ -315,9 +346,16 @@
     let h = '<header class="rink top-sub"><h1 class="poster sm">Guide</h1><p class="hsub">How to run the plan.</p></header><div class="pad-x first">';
     h += '<section class="sec"><h2>Weekly rhythm</h2><p>Three sessions a week with at least a day between them. Monday, Wednesday and Friday works well. Each one starts with the 8 minute warm-up and runs 45 to 55 minutes. On the other days, do the daily hips session.</p></section>';
     h += '<section class="sec"><h2>Daily hips</h2><p>Ten minutes at home with a mini band. It runs active mobility first, then activation, so your hips get the range and then learn to use it. The drills come from Don Zerio and Dr. Mat Frankel. On gym days the warm-up covers similar ground, so you can skip it.</p><p class="note">It is all controlled movement with no long holds, so it also works before a game. Stop any drill that pinches at the front of the hip or hurts in the groin.</p></section>';
-    h += '<section class="sec"><h2>Six weeks, three stages</h2><ol class="steps"><li><b>Weeks 1 and 2.</b> Low end of every range. Learn the moves.</li><li><b>Weeks 3 and 4.</b> Add load once every set looks clean. Conditioning rounds go up.</li><li><b>Weeks 5 and 6.</b> Top volume. The strength lifts gain a set.</li></ol><p class="note">The app moves you through these from the day you first opened it. Change your week under Your plan on the Train screen.</p></section>';
+    const cur = curPhase();
+    h += '<section class="sec"><h2>The road to ' + fmtDay(window.SEASON.tournament) + '</h2><p>The app follows this calendar on its own. Tryouts are on ' + fmtDay(window.SEASON.tryout) + ' and the tournament on ' + fmtDay(window.SEASON.tournament) + '.</p><ol class="road">';
+    window.SEASON.phases.forEach((p, k) => {
+      const from = k ? addDays(window.SEASON.phases[k - 1].to, 1) : window.SEASON.start;
+      const what = p.rest ? 'No gym, daily hips only' : (p.two ? 'Two gym days' : 'Three gym days') + (p.half ? ', half the sets' : '') + (p.run ? ', running on Day 3' : '');
+      h += '<li class="' + (cur.i === k ? 'now' : (p.to < todayKey() ? 'past' : '')) + '"><span class="when">' + (from === p.to ? fmtDay(from) : fmtDay(from) + ' to ' + fmtDay(p.to)) + '</span><b>' + esc(p.name) + (cur.i === k ? ' (now)' : '') + '</b><small>' + what + '</small></li>';
+    });
+    h += '</ol><p class="note">If a date moves, the calendar can be shifted to match.</p></section>';
     h += '<section class="sec"><h2>How hard to go</h2><ul class="dots"><li><b>Strength lifts.</b> Stop with 1 to 3 good reps left. Never grind a rep.</li><li><b>Power moves.</b> Band presses, hops, jumps, swings and slams go at full speed with long rests. End the set the moment you slow down.</li><li><b>Conditioning.</b> Go all out on the work interval. If your output collapses in the last rounds, do one round fewer next time.</li></ul></section>';
-    h += '<section class="sec"><h2>In-season</h2><p>Switch under Your plan on the Train screen. It drops to two sessions, Day 1 and a shorter Day 3, and keeps the Copenhagen and lateral band work. Games supply the conditioning.</p></section>';
+    h += '<section class="sec"><h2>Game weeks</h2><p>In a week with a lot of hockey, switch to 2 gym days under Your season on the Train screen. It keeps Day 1 and a shorter Day 3, and drops the intervals, because games supply the conditioning.</p></section>';
     h += '<section class="sec"><h2>Safety</h2><ul class="x"><li>Sharp pain, a pinch at the front of the hip, or pain in the groin means stop that exercise.</li><li>Hops and jumps need a floor that is not slippery, and fresh legs.</li><li>Check bands for nicks and tug the anchor before every band move.</li></ul><p class="note">This is general training information, not medical advice. With an injury or a health concern, see a physio or doctor first.</p></section>';
     h += '<section class="sec"><h2>Sound</h2><p>Timers beep for the last 3 seconds and when a phase changes.</p><div class="seg"><button class="' + (!S.mute ? 'on' : '') + '" data-act="mute" data-v="0" aria-pressed="' + !S.mute + '">Sound on</button><button class="' + (S.mute ? 'on' : '') + '" data-act="mute" data-v="1" aria-pressed="' + !!S.mute + '">Sound off</button></div></section>';
     h += '<section class="sec"><h2>Add it to your home screen</h2><p><b>iPhone.</b> In Safari, tap Share, then Add to Home Screen.</p><p><b>Android.</b> In Chrome, open the menu, then Install app.</p><p class="note">Once installed it works offline. Your progress stays on this phone.</p></section>';
@@ -603,8 +641,6 @@
     const b = e.target.closest('[data-act]'); if (!b) return;
     const a = b.dataset.act;
     switch (a) {
-      case 'weekup': setWeek(weekNum() + 1); rerender(); break;
-      case 'weekdn': setWeek(weekNum() - 1); rerender(); break;
       case 'season': S.season = b.dataset.v; save(); rerender(); break;
       case 'mute': S.mute = b.dataset.v === '1'; save(); rerender(); if (!S.mute) beep(880, 120, 0.15); break;
       case 'set': {
@@ -657,6 +693,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && wantWake) keepAwake(true); });
   window.addEventListener('hashchange', route);
 
+  window.WARMUP.items.concat(window.DAILY.items).forEach(it => { it.fixed = true; });
   load();
   route();
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {

@@ -902,6 +902,28 @@ window.EX = [
     avoid: ['Holding your breath.', 'Lifting your hips or arching your back.', 'Snapping into the squeeze.', 'Squeezing through sharp pain.'],
     easier: 'Squeeze at about half effort.',
     harder: 'Straighten your legs and squeeze the ball between your ankles.'
+  },
+  {
+    id: 'run-intervals', anim: 'run', name: 'Running intervals', tag: '30-second hard runs',
+    target: 'your legs and lungs',
+    equip: 'Treadmill, or a clear stretch to run', rest: 0, timer: { work: 30, rest: 60 },
+    roundNote: 'Hold your hard pace on every round. It is a fast run, not a flat-out sprint.',
+    why: 'Ball hockey is played on your feet, so from March the hard conditioning on Day 3 moves from the bike to running. Your legs get used to the pounding and the fitness carries straight over to your shifts.',
+    setup: [
+      'Warm up with 3 minutes of easy jogging and two or three short build-up runs.',
+      'On a treadmill, find a speed you could hold for about a minute and no longer. That is your hard pace. Set the incline to 1.',
+      'With a clear stretch outdoors or in a hallway, mark out about 20 metres and run it back and forth instead.'
+    ],
+    steps: [
+      'Run at your hard pace for 30 seconds.',
+      'Walk for 60 seconds. On a treadmill, slow the belt to a walk. Do not jump on and off a moving belt.',
+      'Repeat for the rounds in your plan.',
+      'Walk for 3 to 5 minutes to cool down.'
+    ],
+    feel: ['Legs and lungs working hard, with the last 10 seconds of each run a grind.', 'Smooth, relaxed strides. If your stride turns ragged, slow down.'],
+    avoid: ['Going flat out in the first week. Start at about 8 out of 10 and build.', 'Holding the handrails while you run.', 'Skipping the build-up runs.', 'Pushing through a tight or pulling feeling in the back of your thigh. Stop and walk.'],
+    easier: 'Fewer rounds, or 20-second runs.',
+    harder: 'A faster hard pace, or 45-second walks.'
   }
 ];
 
@@ -984,7 +1006,33 @@ window.EX = [
   };
 
   /* Moves that left the plan when his coaches' drills came in. Still good swaps on a busy day. */
-  window.EXTRAS = ['db-reverse-lunge', 'lateral-walk-3', 'cossack-squat', 'band-bridge-db', 'half-ball-reach', 'hip-90-90-liftoff', 'adductor-rockback', 'band-ham-raise', 'band-march'];
+  window.EXTRAS = ['run-intervals', 'db-reverse-lunge', 'lateral-walk-3', 'cossack-squat', 'band-bridge-db', 'half-ball-reach', 'hip-90-90-liftoff', 'adductor-rockback', 'band-ham-raise', 'band-march'];
+
+  /* The season: every phase ends on its "to" date. level picks the sets and reps (0, 1 or 2).
+     half = half the sets, two = two gym days that week, run = running replaces the bike on Day 3,
+     rest = no gym, daily hips only. */
+  window.SEASON = {
+    start: '2026-12-17', tryout: '2027-01-11', tournament: '2027-05-07',
+    phases: [
+      { to: '2026-12-30', name: 'Learn the moves', level: 0, tip: 'Low end of every range. Learn the new moves and leave 2 or 3 reps in the tank. Expect some soreness in the first week.' },
+      { to: '2027-01-06', name: 'Push week', level: 1, tip: 'Your hardest week before tryouts. Add a little weight wherever every set looked clean. Last hard session by Wednesday, January 6.' },
+      { to: '2027-01-09', name: 'Tryout ease-off', level: 1, half: true, two: true, tip: 'Two short sessions. Same weights and same speed, half the sets. No new moves and nothing to failure.' },
+      { to: '2027-01-10', name: 'Day before tryouts', level: 1, half: true, two: true, rest: true, tip: 'No gym today. Do the daily hips, eat well and get to bed on time.' },
+      { to: '2027-01-11', name: 'Tryout day', level: 1, half: true, two: true, rest: true, tip: 'No gym today. Run the daily hips as part of your warm-up, then go and play.' },
+      { to: '2027-01-17', name: 'Back to work', level: 1, two: true, tip: 'Two normal sessions this week to settle back in after tryouts.' },
+      { to: '2027-01-31', name: 'Strength block: build', level: 1, tip: 'This block is where real strength arrives. Add weight to the strength lifts every week your sets look clean.' },
+      { to: '2027-02-21', name: 'Strength block: volume', level: 2, tip: 'Top volume, and the strength lifts gain a set. Hard but controlled, with 1 or 2 reps left.' },
+      { to: '2027-02-28', name: 'Lighter week', level: 1, half: true, tip: 'Half the sets at the same weights. This is the week the last five sink in.' },
+      { to: '2027-03-21', name: 'Power block: speed', level: 1, run: true, tip: 'Fewer sets than the last block, moved faster. Go heavier on swings, lunges and bridges, and make every jump and press as quick as you can. Running replaces the bike on Day 3.' },
+      { to: '2027-04-11', name: 'Power block: peak', level: 2, run: true, tip: 'The hardest three weeks of the season. Full volume, full speed, and running intervals at game pace.' },
+      { to: '2027-04-18', name: 'Lighter week', level: 1, half: true, run: true, tip: 'Half the sets at the same weights. Let the block sink in before you sharpen up.' },
+      { to: '2027-04-25', name: 'Sharpen', level: 1, two: true, run: true, tip: 'Two sessions. Everything fast and crisp, nothing to failure.' },
+      { to: '2027-05-04', name: 'Tournament taper', level: 1, half: true, two: true, run: true, tip: 'Two short sessions a week at full speed with half the sets. Last one by Tuesday, May 4.' },
+      { to: '2027-05-06', name: 'Rest up', level: 1, half: true, two: true, rest: true, tip: 'No gym. Daily hips, good food and sleep.' },
+      { to: '2027-05-07', name: 'Tournament day', level: 1, half: true, two: true, rest: true, tip: 'No gym. Run the daily hips as part of your warm-up, then go and play.' }
+    ],
+    after: { name: 'Recover', level: 0, two: true, tip: 'The tournament is done. Take an easy week, then set your next target.' }
+  };
 
   window.SOURCES = [
     ['Hip strength and flexibility vs. adductor strains in NHL players (Am J Sports Med, 2001)', 'https://pubmed.ncbi.nlm.nih.gov/11292035/'],
@@ -1001,6 +1049,9 @@ window.EX = [
     ['Training & Conditioning: Michael Boyle on preseason hockey conditioning', 'https://training-conditioning.com/article/before-the-puck-drops'],
     ['Breaking Muscle: abductors and adductors for hockey, including in-season frequency', 'https://breakingmuscle.com/how-to-strengthen-the-abductors-and-adductors-for-hockey/'],
     ['Lateral band walks and monster walks: review of muscle activity (2025)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12372021/'],
+    ['Repeated-sprint training and team-sport fitness over 2 to 5 weeks', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5310862'],
+    ['Neural factors versus hypertrophy in the time course of strength gain (1979)', 'https://pubmed.ncbi.nlm.nih.gov/453338/'],
+    ['Effects of tapering on performance: a meta-analysis (2007)', 'https://pubmed.ncbi.nlm.nih.gov/17762369/'],
     ['StrengthLog: how often hockey players should lift in each part of the year', 'https://www.strengthlog.com/strength-training-for-hockey/'],
     ['Stretching type, duration and range of motion (Int J Sports Med, 2018)', 'https://pubmed.ncbi.nlm.nih.gov/29506306/'],
     ['Dr. Mat Frankel: mobility, activation, strength, in that order', 'https://drmatfrankel.mvt.so/'],

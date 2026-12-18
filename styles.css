@@ -121,6 +121,14 @@ ul.src a{color:var(--tile);text-underline-offset:3px}
 .txt{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
 .txt::placeholder{color:var(--ink2);opacity:.85}
 
+/* the season road */
+ol.road{list-style:none;margin:8px 0 12px;padding:0;border-top:2.5px solid var(--ink)}
+ol.road li{display:grid;grid-template-columns:118px 1fr;column-gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+ol.road .when{grid-row:span 2;font-stretch:75%;font-weight:700;font-size:15px;line-height:1.3;color:var(--ink2)}
+ol.road b{font-size:16px;line-height:1.3}
+ol.road small{font-size:14px;color:var(--ink2)}
+ol.road li.past{opacity:.5}
+ol.road li.now .when,ol.road li.now b{color:var(--tile)}
 /* plan controls */
 .stepper{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .stepper p{flex:1;margin:0;text-align:center}
