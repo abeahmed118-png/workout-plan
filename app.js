@@ -34,9 +34,12 @@
   function curPhase() { return phaseAt(todayKey()); }
   function twoDay() { return !!curPhase().two || S.season === 'in'; }
   function countdown() {
-    const a = daysTo(window.SEASON.tryout), b = daysTo(window.SEASON.tournament);
-    if (a > 0) return a + (a === 1 ? ' day' : ' days') + ' to tryouts';
-    if (a === 0) return 'Tryouts today';
+    const ts = window.SEASON.tryouts, b = daysTo(window.SEASON.tournament);
+    for (let i = 0; i < ts.length; i++) {
+      const a = daysTo(ts[i]);
+      if (a === 0) return 'Tryout ' + (i + 1) + ' of ' + ts.length + ' today';
+      if (a > 0) return a + (a === 1 ? ' day' : ' days') + ' to tryout ' + (i + 1) + ' of ' + ts.length;
+    }
     if (b > 0) return b + (b === 1 ? ' day' : ' days') + ' to the tournament';
     if (b === 0) return 'Tournament today';
     return 'Season done';
@@ -347,7 +350,7 @@
     h += '<section class="sec"><h2>Weekly rhythm</h2><p>Three sessions a week with at least a day between them. Monday, Wednesday and Friday works well. Each one starts with the 8 minute warm-up and runs 45 to 55 minutes. On the other days, do the daily hips session.</p></section>';
     h += '<section class="sec"><h2>Daily hips</h2><p>Ten minutes at home with a mini band. It runs active mobility first, then activation, so your hips get the range and then learn to use it. The drills come from Don Zerio and Dr. Mat Frankel. On gym days the warm-up covers similar ground, so you can skip it.</p><p class="note">It is all controlled movement with no long holds, so it also works before a game. Stop any drill that pinches at the front of the hip or hurts in the groin.</p></section>';
     const cur = curPhase();
-    h += '<section class="sec"><h2>The road to ' + fmtDay(window.SEASON.tournament) + '</h2><p>The app follows this calendar on its own. Tryouts are on ' + fmtDay(window.SEASON.tryout) + ' and the tournament on ' + fmtDay(window.SEASON.tournament) + '.</p><ol class="road">';
+    h += '<section class="sec"><h2>The road to ' + fmtDay(window.SEASON.tournament) + '</h2><p>The app follows this calendar on its own. Tryouts are on ' + window.SEASON.tryouts.map(fmtDay).join(', ').replace(/, ([^,]*)$/, ' and $1') + ', and the tournament is on ' + fmtDay(window.SEASON.tournament) + '.</p><ol class="road">';
     window.SEASON.phases.forEach((p, k) => {
       const from = k ? addDays(window.SEASON.phases[k - 1].to, 1) : window.SEASON.start;
       const what = p.rest ? 'No gym, daily hips only' : (p.two ? 'Two gym days' : 'Three gym days') + (p.half ? ', half the sets' : '') + (p.run ? ', running on Day 3' : '');
